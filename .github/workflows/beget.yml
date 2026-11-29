@@ -1,4 +1,5 @@
-# Боевой сайт https://kama-filtr.ru: сборка и выкладка на хостинг Beget при каждом изменении в main.
+# Боевой сайт https://kama-filtr.ru: сборка и выкладка на хостинг REG.RU при каждом изменении в main.
+# Имя файла и секретов BEGET_* осталось от прежнего хостинга (Beget, до аварии 02.11.2026).
 # Нужны секреты репозитория BEGET_FTP_HOST, BEGET_FTP_USER, BEGET_FTP_PASSWORD
 # и переменная BEGET_DIR — папка сайта относительно FTP-аккаунта (./, если аккаунт уже смотрит в public_html).
 # Пока секретов нет, сборка проходит, а выкладка пропускается.
@@ -41,7 +42,7 @@ jobs:
       - id: cfg
         name: Есть ли доступ к хостингу
         run: echo "ready=${{ secrets.BEGET_FTP_PASSWORD != '' && vars.BEGET_DIR != '' }}" >> "$GITHUB_OUTPUT"
-      - name: Выкладка на Beget
+      - name: Выкладка на хостинг
         if: steps.cfg.outputs.ready == 'true'
         # по одному файлу: бесплатный тариф обрывает параллельные соединения.
         # Действие помнит, что уже залито (.ftp-deploy-sync-state.json на сервере), и шлёт только изменённое
@@ -50,7 +51,7 @@ jobs:
           server: ${{ secrets.BEGET_FTP_HOST }}
           username: ${{ secrets.BEGET_FTP_USER }}
           password: ${{ secrets.BEGET_FTP_PASSWORD }}
-          # Beget пускает только по шифрованному FTP (FTPS)
+          # только шифрованный FTP (FTPS)
           protocol: ftps
           local-dir: dist/
           server-dir: ${{ vars.BEGET_DIR }}

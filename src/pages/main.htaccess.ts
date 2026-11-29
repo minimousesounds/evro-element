@@ -7,8 +7,8 @@ import site from '../data/site.json';
 export const GET: APIRoute = () => {
   const host = new URL(import.meta.env.SITE).host;
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\\-&~# ]/g, '\\$&');
-  // forceHttps: на хостинге выпущен сертификат и включён «Редирект с HTTP на HTTPS» в настройках сайта Beget.
-  // Сам переход на https делает Beget, здесь только цели переадресаций сразу с https, без лишнего шага
+  // forceHttps: на хостинге выпущен сертификат и включён «Редирект с HTTP на HTTPS» в настройках сайта в ispmanager (REG.RU).
+  // Сам переход на https делает хостинг, здесь только цели переадресаций сразу с https, без лишнего шага
   const scheme = site.forceHttps ? 'https' : 'http';
   // полный адрес в цели: старый адрес ведёт сразу на нужную страницу одним переходом, без лишнего шага на https
   const rules = Object.entries(data.redirects as Record<string, string>)
