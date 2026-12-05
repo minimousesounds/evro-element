@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 // Модалка «Заказать звонок». Открывается любой кнопкой с атрибутом data-callback.
 ---
 <dialog class="modal" id="callback" aria-labelledby="callback-title">
-  <form class="modal__body" id="callback-form" novalidate>
+  <form class="ym-hide-content modal__body" id="callback-form" novalidate>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="modal__head">
       <div>
