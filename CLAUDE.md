@@ -46,7 +46,7 @@
 - SSL Let's Encrypt (`kama-filtr.ru_le1`) и переход с http на https включены в настройках сайта в ispmanager.
 - Выкладка: `.github/workflows/beget.yml` (название от прежнего хостинга), FTP-Deploy по FTPS, секреты BEGET_FTP_*, переменная BEGET_DIR=`www/kama-filtr.ru/`.
 - `.htaccess` собирает сайт: `src/pages/main.htaccess.ts` (www → без www, старые адреса). В `public/` файла нет, скрипты и бот пишут только redirects.json.
-- `.github/workflows/deploy.yml` (GitHub Pages) 29.11.2026 отключён (`gh workflow disable`): там заморожена копия с паузой заказов для тех, у кого ещё старый DNS. Через 1–2 дня вернуть закрытую копию (SITE_URL https://minimousesounds.github.io, SITE_BASE /evro-element/, PUBLIC_PREVIEW 1, без CNAME), убрать custom domain в Pages и включить workflow.
+- `.github/workflows/deploy.yml` снова собирает закрытую копию на GitHub Pages (с 05.12.2026, custom domain снят).
 - Прежний хостинг Beget не работает с кибератаки 02.11.2026; вернуть остаток оплаты, когда заработает поддержка.
 
 ## Папки
