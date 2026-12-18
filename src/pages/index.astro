@@ -35,7 +35,7 @@ const years = new Date().getFullYear() - site.foundingYear;
       <form class="search search--l" action="/search/" method="get" role="search">
         <Icon name="search" size={24} class="search__icon" />
         <input type="search" name="q" placeholder="Артикул, например SP926M" aria-label="Поиск по каталогу" />
-        <button class="btn" type="submit">Найти</button>
+        <button class="btn btn--dark" type="submit">Найти</button>
       </form>
       {tags.length > 0 && (
         <div class="hero__tags"><span class="tertiary small">Часто ищут:</span>{tags.map((t) => <a class="tag" href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}</div>
@@ -98,7 +98,7 @@ const years = new Date().getFullYear() - site.foundingYear;
       </ol>
       <div class="hook">
         <div><h3>Есть список артикулов?</h3><p>Пришлите его на почту, соберём заказ сами и свяжемся с вами.</p></div>
-        <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" size={20} />{site.email}</a>
+        <a class="btn btn--light" href={`mailto:${site.email}`}><Icon name="mail" size={20} />{site.email}</a>
       </div>
     </div>
   </section>
@@ -109,7 +109,7 @@ const years = new Date().getFullYear() - site.foundingYear;
         <span class="about__eyebrow">О компании</span>
         <h2>С {site.foundingYear} года подбираем фильтры по артикулам</h2>
         <p class="lead">Подбираем фильтры по размерам, резьбе и кросс-номерам, чтобы фильтр встал на место оригинала. Работаем с частными покупателями и организациями.</p>
-        <a class="btn" href="/about/">Подробнее о компании<Icon name="arrow-right" size={20} /></a>
+        <a class="btn btn--light" href="/about/">Подробнее о компании<Icon name="arrow-right" size={20} /></a>
       </div>
       <div class="about__stats">
         <div class="stat"><b>{years} лет</b><span>работаем с фильтрами в Набережных Челнах</span></div>
@@ -144,7 +144,7 @@ const years = new Date().getFullYear() - site.foundingYear;
   .hero__circle::after { content: ""; position: absolute; inset: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(22 22 22 / 0.12); }
   .hero__img { position: absolute; width: 460px; height: 460px; left: 60px; top: 20px; object-fit: contain; mix-blend-mode: multiply; }
   .hero__stat { position: absolute; top: 24px; right: 24px; display: grid; gap: 2px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--bg-inverse); }
-  .hero__stat b { font: 600 24px/30px var(--font); color: var(--text-accent); }
+  .hero__stat b { font: 600 24px/30px var(--font); color: var(--text-inverse); }
   .hero__stat span { font: 500 12px/16px var(--font); color: var(--text-inverse-secondary); }
   .hero__product { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 16px; align-items: center; padding: 16px 16px 16px 20px; border-radius: var(--radius-md);
     background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-default), 0 16px 40px -12px rgb(22 22 22 / 0.12); text-decoration: none; }
@@ -161,23 +161,23 @@ const years = new Date().getFullYear() - site.foundingYear;
   .features { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .feature { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-surface); }
   .feature p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
-  .feature__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--bg-accent); }
+  .feature__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--bg-subtle); }
 
   .how { display: flex; gap: var(--gap); }
   .steps { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .steps li { display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: var(--radius-md); background: var(--bg-surface); }
   .steps p { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
-  .steps__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--bg-accent); font: 500 14px/20px var(--mono); }
+  .steps__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--bg-inverse); color: var(--text-inverse); font: 500 14px/20px var(--mono); }
   .hook { width: 360px; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px; border-radius: var(--radius-md); background: var(--bg-inverse); color: var(--text-inverse); }
   .hook p { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--text-inverse-secondary); }
 
   .about { display: flex; gap: 64px; align-items: center; padding: 56px; border-radius: var(--radius-lg); background: var(--bg-inverse); color: var(--text-inverse); }
   .about__text { flex: 1; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
   .about__text .lead { color: var(--text-inverse-secondary); }
-  .about__eyebrow { font: 500 14px/20px var(--font); color: var(--text-accent); }
+  .about__eyebrow { font: 500 14px/20px var(--font); color: var(--text-inverse-secondary); }
   .about__stats { width: 520px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .stat { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: var(--radius-md); background: var(--bg-inverse-subtle); }
-  .stat b { font: 600 36px/42px var(--font); letter-spacing: -0.02em; color: var(--text-accent); }
+  .stat b { font: 600 36px/42px var(--font); letter-spacing: -0.02em; color: var(--text-inverse); }
   .stat b.stat__s { font-size: 24px; line-height: 30px; }
   .stat span { font-size: 14px; line-height: 20px; color: var(--text-inverse-secondary); }
 

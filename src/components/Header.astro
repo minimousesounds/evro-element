@@ -36,7 +36,7 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
     <form class="search hdr__search" action="/search/" method="get" role="search">
       <Icon name="search" size={22} class="search__icon" />
       <input type="search" name="q" value={q} placeholder="Поиск по артикулу или названию" aria-label="Поиск по каталогу" />
-      <button class="btn btn--s" type="submit">Найти</button>
+      <button class="btn btn--s btn--dark" type="submit">Найти</button>
     </form>
     <div class="hdr__phone">
       <a href={phoneHref}>{site.phone}</a>
@@ -134,7 +134,7 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
   .hdr__top-item .icon { color: var(--text-inverse); }
   .hdr__top-nav { margin-left: auto; display: flex; gap: 32px; }
   .hdr__top-nav a { color: var(--text-inverse); text-decoration: none; }
-  .hdr__top-nav a:hover { color: var(--bg-accent); }
+  .hdr__top-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .hdr__main { display: flex; gap: 24px; align-items: center; min-height: 84px; }
   .hdr__burger, .hdr__phone-btn, .hdr__logo-compact, .hdr__break { display: none; }

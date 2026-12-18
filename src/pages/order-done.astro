@@ -72,7 +72,7 @@ import site from '../data/site.json';
 <style>
   .done { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 64px 48px; border-radius: var(--radius-lg); background: var(--bg-surface); text-align: center; }
   .done .lead { max-width: 600px; }
-  .done__icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--bg-accent); }
+  .done__icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--bg-inverse); color: var(--text-inverse); }
   .done__icon :global(svg) { stroke-width: 2.5; }
   .order { width: min(480px, 100%); display: grid; gap: 10px; padding: 20px; border-radius: var(--radius-md); background: var(--bg-page); text-align: left; font-size: 14px; line-height: 20px; }
   .order ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -81,7 +81,7 @@ import site from '../data/site.json';
   .done__btns { justify-content: center; }
   .next { list-style: none; margin: 0; padding: 0; width: min(480px, 100%); display: grid; gap: 12px; text-align: left; counter-reset: s; }
   .next :global(li) { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; counter-increment: s; }
-  .next :global(li)::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-accent); font: 500 14px/20px var(--mono); }
+  .next :global(li)::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-inverse); color: var(--text-inverse); font: 500 14px/20px var(--mono); }
   .next :global(span) { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
   .done__num { margin: -12px 0 0; font: 500 16px/24px var(--mono); }
   @media (max-width: 600px) { .done { padding: 32px 20px; } .done__btns, .done__btns .btn { width: 100%; } }

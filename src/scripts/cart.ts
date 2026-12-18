@@ -51,14 +51,28 @@ function updateCounter() {
 }
 
 let toastTimer: number | undefined;
-function toast(html: string) {
+const CLOSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+function hideToast() {
+  const el = document.getElementById('toast');
+  if (el) el.hidden = true;
+  window.clearTimeout(toastTimer);
+}
+function toast(product: string, image: string) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.innerHTML = html;
+  el.innerHTML = `${image ? '<img class="toast__thumb" alt="" />' : ''}<div class="toast__text"><b>Добавлено в корзину</b><span></span></div>`
+    + `<div class="toast__actions"><a class="btn btn--s" href="${import.meta.env.BASE_URL}cart/">Открыть</a>`
+    + `<button class="toast__close" type="button" aria-label="Закрыть">${CLOSE_SVG}</button></div>`;
+  el.querySelector('.toast__text span')!.textContent = product;
+  const img = el.querySelector<HTMLImageElement>('.toast__thumb');
+  if (img) img.src = image;
   el.hidden = false;
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (el.hidden = true), 3000);
+  toastTimer = window.setTimeout(hideToast, 5000);
 }
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('.toast__close')) hideToast();
+});
 
 export const MAX_QTY = 9999;
 
@@ -113,9 +127,7 @@ document.addEventListener('click', (e) => {
   const min = minOf(ctl);
   const qty = ctl.dataset.mode === 'page' ? Math.min(MAX_QTY, Math.max(min, Number(input.value) || min)) : min;
   addToCart(itemOf(ctl), qty);
-  const name = document.createElement('span');
-  name.textContent = `${ctl.dataset.title} ${ctl.dataset.sku}`;
-  toast(`Добавлено в корзину: ${name.innerHTML} <a href="${import.meta.env.BASE_URL}cart/">Открыть</a>`);
+  toast(`${ctl.dataset.title} ${ctl.dataset.sku}`, ctl.dataset.image || '');
 });
 
 // Количество можно просто вписать: сохраняем по уходу из поля или Enter
