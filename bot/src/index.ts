@@ -213,7 +213,8 @@ async function onButton(cb: TgCallback, env: Env, tg: Telegram, allowed: Set<num
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const files = await planToFiles(pending.plan!, (p) => gh.readText(p), photo, stamp);
     await gh.commit(commitMessage(pending.plan!), files);
-    await tg.edit(chatId, cb.message.message_id, `${original}\n\n✅ Готово. На сайте будет через 1–2 минуты.`);
+    const bgNote = photo ? '\nФон с фото уберу сам: фото без фона появится минут через 10.' : '';
+    await tg.edit(chatId, cb.message.message_id, `${original}\n\n✅ Готово. На сайте будет через 1–2 минуты.${bgNote}`);
     // остальным допущенным присылаем копию, чтобы видели, что поменялось
     const copy = `${who} изменил каталог:\n${describe(pending.plan!, await loadCatalog(env.SITE_INDEX_URL)).join('\n')}`;
     for (const id of allowed) if (id !== cb.from.id) await tg.send(id, copy).catch((e) => console.error('copy failed', id, e));
