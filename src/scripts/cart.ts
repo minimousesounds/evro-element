@@ -11,6 +11,10 @@ export interface CartItem {
   min?: number;
   /** аналог: показываем это в корзине, на оформлении и в письме с заказом, чтобы не было споров «думал, что оригинал» */
   analog?: boolean;
+  /** цена на момент добавления, если с тех пор она изменилась: показываем в корзине «было» */
+  priceWas?: number;
+  /** товара нет в наличии, привезём под заказ */
+  onOrder?: boolean;
 }
 
 const KEY = 'ee-cart';
@@ -33,9 +37,84 @@ export function writeCart(items: CartItem[]) {
 export function addToCart(item: Omit<CartItem, 'qty'>, qty = 1) {
   const items = readCart();
   const found = items.find((i) => i.id === item.id);
-  if (found) found.qty += qty;
+  if (found) {
+    // добавляют со страницы товара, значит цена там актуальная
+    found.qty += qty;
+    found.price = item.price;
+    delete found.priceWas;
+  }
   else items.push({ ...item, qty });
   writeCart(items);
+}
+
+type PriceList = Record<string, [price: number, inStock: number, minQty: number]>;
+const REMOVED_KEY = 'ee-cart-removed';
+
+/**
+ * Сверяет корзину с актуальными ценами на сайте (prices.json).
+ * Новая цена заменяет старую, старая остаётся в priceWas; товары, которые больше не продаются, убираются.
+ * Возвращает true, если поменялись цены, количество или состав, и null, если сверить не удалось.
+ */
+export async function syncCart(): Promise<boolean | null> {
+  const items = readCart();
+  if (!items.length) return false;
+  let list: PriceList;
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}prices.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    list = await res.json();
+  } catch {
+    return null;
+  }
+  let changed = false;
+  let touched = false;
+  const removed: string[] = [];
+  const next: CartItem[] = [];
+  for (const item of items) {
+    const row = list[item.id];
+    if (!row) {
+      removed.push(`${item.title} ${item.sku}`);
+      changed = true;
+      continue;
+    }
+    const [price, inStock, minQty] = row;
+    const it = { ...item };
+    if (it.price !== price) {
+      const was = it.priceWas ?? it.price;
+      it.price = price;
+      if (was === price) delete it.priceWas;
+      else it.priceWas = was;
+      changed = true;
+    }
+    const min = minQty > 1 ? minQty : undefined;
+    if (it.min !== min) {
+      it.min = min;
+      if (min && it.qty < min) {
+        it.qty = min;
+        changed = true;
+      }
+      touched = true;
+    }
+    if (!!it.onOrder !== !inStock) {
+      if (inStock) delete it.onOrder;
+      else it.onOrder = true;
+      touched = true;
+    }
+    next.push(it);
+  }
+  if (removed.length) {
+    const before = JSON.parse(sessionStorage.getItem(REMOVED_KEY) || '[]') as string[];
+    sessionStorage.setItem(REMOVED_KEY, JSON.stringify([...before, ...removed]));
+  }
+  if (changed || touched) writeCart(next);
+  return changed;
+}
+
+/** Товары, которые сверка убрала из корзины; список отдаётся один раз. */
+export function takeRemoved(): string[] {
+  const v = JSON.parse(sessionStorage.getItem(REMOVED_KEY) || '[]') as string[];
+  sessionStorage.removeItem(REMOVED_KEY);
+  return v;
 }
 
 export const cartTotal = (items: CartItem[]) => items.reduce((s, i) => s + i.price * i.qty, 0);

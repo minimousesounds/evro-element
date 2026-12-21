@@ -10,6 +10,8 @@ import site from '../data/site.json';
     <div class="page-title"><h1>Корзина</h1><span class="page-title__sub" id="cart-sub"></span></div>
     <div class="cart">
       <div class="stack" style="gap: 12px;">
+        <p class="notice" id="cart-removed" hidden><Icon name="info" size={18} /><span></span></p>
+        <p class="notice" id="cart-repriced" hidden><Icon name="info" size={18} /><span>Цены на часть товаров изменились с тех пор, как вы их добавили. Итог пересчитан по текущим ценам.</span></p>
         <ul class="items" id="cart-items"></ul>
         <div class="card stack" id="cart-empty" hidden>
           <p class="lead">В корзине пока пусто.</p>
@@ -42,7 +44,7 @@ import site from '../data/site.json';
   <template id="cart-row">
     <li class="item">
       <a class="item__img" tabindex="-1" aria-hidden="true"><img alt="" width="88" height="88" /></a>
-      <div class="item__info"><span class="item__meta"><span class="mono" data-f="sku"></span><span class="item__analog" data-f="analog" hidden>аналог</span></span><a class="item__title" data-f="title"></a><span class="tertiary small" data-f="unit"></span></div>
+      <div class="item__info"><span class="item__meta"><span class="mono" data-f="sku"></span><span class="item__analog" data-f="analog" hidden>аналог</span><span class="item__order" data-f="order" hidden>под заказ</span></span><a class="item__title" data-f="title"></a><span class="tertiary small" data-f="unit"></span><span class="item__was small" data-f="was" hidden></span></div>
       <span class="stepper item__qty">
         <button type="button" data-step="-1" aria-label="Меньше"><Icon name="minus" size={20} /></button>
         <input type="number" inputmode="numeric" min="1" max="9999" aria-label="Количество" />
@@ -55,7 +57,7 @@ import site from '../data/site.json';
 </Base>
 
 <script>
-  import { readCart, writeCart, cartTotal, cartCount, money } from '../scripts/cart';
+  import { readCart, writeCart, cartTotal, cartCount, money, syncCart, takeRemoved } from '../scripts/cart';
 
   const list = document.getElementById('cart-items')!;
   const tpl = document.getElementById('cart-row') as HTMLTemplateElement;
@@ -70,6 +72,7 @@ import site from '../data/site.json';
     document.getElementById('sum-lines')!.textContent = String(items.length);
     document.getElementById('sum-qty')!.textContent = `${cartCount(items)} шт.`;
     document.getElementById('cart-total')!.textContent = money(cartTotal(items));
+    document.getElementById('cart-repriced')!.hidden = !items.some((i) => i.priceWas !== undefined);
     // пока оформление на паузе, письмо с заказом собирается прямо из корзины
     const mail = document.querySelector<HTMLAnchorElement>('[data-mail-order]');
     if (mail) {
@@ -91,6 +94,13 @@ import site from '../data/site.json';
         li.querySelector('[data-f="sku"]')!.textContent = i.sku;
         li.querySelector<HTMLElement>('[data-f="analog"]')!.hidden = !i.analog;
         li.querySelector('[data-f="unit"]')!.textContent = `${money(i.price)} за шт.`;
+        li.querySelector<HTMLElement>('[data-f="order"]')!.hidden = !i.onOrder;
+        if (i.priceWas !== undefined) {
+          const was = li.querySelector<HTMLElement>('[data-f="was"]')!;
+          was.textContent = `${i.price > i.priceWas ? 'Цена выросла' : 'Цена снизилась'}: было ${money(i.priceWas)}`;
+          was.classList.toggle('item__was--down', i.price < i.priceWas);
+          was.hidden = false;
+        }
         li.querySelector('[data-f="sum"]')!.textContent = money(i.price * i.qty);
         const qty = li.querySelector('input')!;
         qty.value = String(i.qty);
@@ -117,7 +127,21 @@ import site from '../data/site.json';
     writeCart([]);
     render();
   });
+
+  function showRemoved() {
+    const removed = takeRemoved();
+    if (!removed.length) return;
+    const box = document.getElementById('cart-removed')!;
+    box.querySelector('span')!.textContent = `${removed.length > 1 ? 'Эти товары больше не продаются, убрали их из корзины' : 'Этот товар больше не продаётся, убрали его из корзины'}: ${removed.join(', ')}.`;
+    box.hidden = false;
+  }
   render();
+  showRemoved();
+  // корзина помнит цену на момент добавления: сверяем с текущими ценами на сайте
+  syncCart().then(() => {
+    render();
+    showRemoved();
+  });
 </script>
 
 <style is:global>
@@ -130,7 +154,9 @@ import site from '../data/site.json';
   .item__img img { width: 80px; height: 80px; object-fit: contain; }
   .item__info { display: grid; gap: 6px; }
   .item__meta { display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 16px; }
-  .item__analog { padding: 0 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-primary); }
+  .item__analog, .item__order { padding: 0 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-primary); }
+  .item__was { color: var(--text-primary); font-weight: 500; }
+  .item__was--down { color: var(--text-success); }
   .item__title { font: 600 18px/24px var(--font); letter-spacing: -0.01em; text-decoration: none; }
   .item__sum { font: 600 20px/24px var(--font); text-align: right; white-space: nowrap; }
   .item__remove { background: none; }
