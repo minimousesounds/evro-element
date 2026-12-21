@@ -5,6 +5,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
 import NotifyModal from '../../../components/NotifyModal.astro';
+import Messengers from '../../../components/Messengers.astro';
 import site from '../../../data/site.json';
 import { priceDrop, updatedLabel, dayMonth } from '../../../lib/priceHistory';
 import { getCategories, getProducts, categoryUrl, productUrl, productSeo, formatPrice, perUnit, isFilter, analogNote, fullName, type Product, type Category } from '../../../lib/catalog';
@@ -145,6 +146,13 @@ const ld = {
           )}
         </div>
 
+        {(site.telegram || site.whatsapp || site.max) && (
+          <div class="ask">
+            <div class="ask__text"><b>Не уверены, что подойдёт?</b><span>Пришлите фото старого фильтра или номер с него. Подберём и ответим в рабочее время.</span></div>
+            <Messengers class="ask__btns" />
+          </div>
+        )}
+
         <ul class="conds">
           <li><Icon name="pin" size={22} /><span><b>Самовывоз</b><span>{site.addressShort}, {site.office}, {site.hours}</span></span></li>
           <li><Icon name="truck" size={22} /><span><b>Доставка</b><span>Транспортными компаниями по России, стоимость по тарифу перевозчика</span></span></li>
@@ -213,6 +221,11 @@ const ld = {
   .buy__actions { display: flex; gap: 12px; }
   .buy__notify { padding: 0; border: 0; background: none; color: inherit; font: 500 14px/20px var(--font); cursor: pointer; }
   .buy__add { flex: 1; }
+  .ask { display: grid; gap: 16px; padding: 20px 28px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
+  .ask__text { display: grid; gap: 4px; }
+  .ask__text b { font: 500 16px/24px var(--font); }
+  .ask__text span { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+  .ask :global(.msg__btn) { flex: 1; }
   .conds { list-style: none; margin: 0; padding: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
   .conds li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 28px; }
   .conds li + li { border-top: 1px solid var(--border-default); }
@@ -252,6 +265,9 @@ const ld = {
     .buy__add { flex: none; }
     .buy__actions .stepper { width: 100%; }
     .conds li { padding: 16px 20px; }
+    .ask { padding: 20px; }
+    .ask :global(.msg) { flex-direction: column; }
+    .ask :global(.msg__btn) { flex: none; }
     .tabs { gap: 20px; }
     .specs { padding: 8px 16px; }
     .specs div { grid-template-columns: 1fr; gap: 2px; }

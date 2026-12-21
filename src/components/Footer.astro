@@ -1,4 +1,5 @@
 ---
+import Messengers from './Messengers.astro';
 import site from '../data/site.json';
 import Logo from './Logo.astro';
 import { getCategories, categoryUrl } from '../lib/catalog';
@@ -29,6 +30,7 @@ const categories = await getCategories();
       <h2>Контакты</h2>
       <a class="ftr__phone" href={phoneHref}>{site.phone}</a>
       <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.city}, {site.address}<br />{site.hours}</p>
+      <Messengers variant="icon-dark" />
       <button class="btn" type="button" data-callback>Заказать звонок</button>
     </div>
   </div>

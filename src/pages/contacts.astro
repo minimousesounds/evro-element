@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
+import Messengers from '../components/Messengers.astro';
 import site from '../data/site.json';
 const phoneHref = 'tel:' + site.phone.replace(/[^\d+]/g, '');
 const mapQuery = encodeURIComponent(`${site.city}, ${site.addressShort}`);
@@ -17,6 +18,7 @@ const mapQuery = encodeURIComponent(`${site.city}, ${site.addressShort}`);
           <span class="tertiary small">Телефон</span>
           <a class="t-h3" href={phoneHref}>{site.phone}</a>
           <button class="btn" type="button" data-callback>Заказать звонок</button>
+          <Messengers />
         </div>
         <div class="info__row"><Icon name="mail" size={22} /><span><span class="tertiary small">Почта</span><a href={`mailto:${site.email}`}>{site.email}</a></span></div>
         <div class="info__row"><Icon name="pin" size={22} /><span><span class="tertiary small">Адрес</span><span>г. {site.city}, {site.address}</span></span></div>
