@@ -91,7 +91,7 @@ const ld = {
       <div class="info">
         <div class="info__head">
           <div class="row" style="gap: 8px;">
-            <span class:list={['badge', { 'badge--stock': d.inStock }]}>{d.inStock ? 'В наличии' : 'Под заказ'}</span>
+            <span class:list={['badge', d.inStock ? 'badge--stock' : 'badge--order']}>{d.inStock ? 'В наличии' : 'Под заказ'}</span>
             {analog && <span class="badge badge--analog">Аналог{d.brand ? ` ${d.brand}` : ''}</span>}
             {d.kind === 'original' && <span class="badge">Оригинал</span>}
           </div>
@@ -130,7 +130,7 @@ const ld = {
             <a class="btn btn--l btn--dark buy__add" href="/cart/" data-ctl-go hidden><Icon name="check" size={20} />В корзине, оформить</a>
           </div>
           {!d.inStock && !site.ordersPaused && (
-            <p class="buy__notify">Сейчас нет на складе, привезём под заказ. <button class="text-link" type="button" data-notify><Icon name="bell" size={18} />Сообщить о поступлении</button></p>
+            <div class="notice notice--warning"><Icon name="clock" size={18} /><div class="notice__body"><span>Сейчас нет на складе, привезём под заказ.</span><button class="text-link buy__notify" type="button" data-notify><Icon name="bell" size={18} />Сообщить о поступлении</button></div></div>
           )}
           {site.ordersPaused ? (
             <>
@@ -211,8 +211,7 @@ const ld = {
   .buy__drop { color: var(--text-success); font-weight: 500; }
   .buy__price small { font: 400 14px/20px var(--font); letter-spacing: 0; color: var(--text-tertiary); margin-left: 6px; }
   .buy__actions { display: flex; gap: 12px; }
-  .buy__notify { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
-  .buy__notify .text-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; }
+  .buy__notify { padding: 0; border: 0; background: none; color: inherit; font: 500 14px/20px var(--font); cursor: pointer; }
   .buy__add { flex: 1; }
   .conds { list-style: none; margin: 0; padding: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
   .conds li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 28px; }

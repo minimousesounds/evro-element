@@ -3,9 +3,9 @@
   /* сайт только светлый: «only» запрещает браузерам (Chrome, DuckDuckGo на Android) самим затемнять страницу */
   color-scheme: only light;
   --bg-page: #f2f2ee; --bg-surface: #fff; --bg-subtle: #e8e8e2; --bg-inverse: #161616; --bg-inverse-subtle: #262624;
-  --bg-accent: #ffcc00; --bg-accent-hover: #f0b800; --bg-accent-subtle: #fff4c2; --bg-success-subtle: #e3f4ea;
+  --bg-accent: #ffcc00; --bg-accent-hover: #f0b800; --bg-accent-subtle: #fff4c2; --bg-success-subtle: #e3f4ea; --bg-warning-subtle: #fdebd3;
   --text-primary: #161616; --text-secondary: #5c5c57; --text-tertiary: #8c8c86; --text-inverse: #fff;
-  --text-inverse-secondary: #a3a39d; --text-accent: #ffcc00; --text-success: #16803f; --text-danger: #c62a1f;
+  --text-inverse-secondary: #a3a39d; --text-accent: #ffcc00; --text-success: #16803f; --text-danger: #c62a1f; --text-warning: #b2520a;
   --border-default: #dcdcd5; --border-strong: #161616; --border-inverse: #3a3a37;
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px;
   --font: "Onest", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -119,11 +119,15 @@ main { padding-bottom: var(--section); }
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 4px; font: 500 12px/16px var(--font); background: var(--bg-subtle); white-space: nowrap; }
 .badge--stock { background: var(--bg-success-subtle); color: var(--text-success); }
 .badge--stock::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge--order { background: var(--bg-warning-subtle); color: var(--text-warning); }
 .badge--accent { background: var(--bg-inverse); color: var(--text-inverse); }
 .badge--analog { background: var(--bg-subtle); }
 .badge--dark { background: var(--bg-inverse); color: var(--text-inverse); }
 .notice { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 14px; line-height: 20px; margin: 0; }
 .notice .icon { flex: none; margin-top: 1px; }
+.notice--warning { background: var(--bg-warning-subtle); }
+.notice--warning > .icon { color: var(--text-warning); }
+.notice__body { display: grid; gap: 4px; justify-items: start; }
 .notice--plain { background: none; padding: 0; color: var(--text-secondary); }
 .notice--plain .icon { color: var(--text-tertiary); }
 
