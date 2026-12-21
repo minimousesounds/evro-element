@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import site from '../data/site.json';
 import { analogNote, brandLabel, fullName, getCategories, getProducts, productUrl } from '../lib/catalog';
+import { priceDrop } from '../lib/priceHistory';
 
 // Каталог в формате YML для Яндекса (Товары в поиске, Яндекс Бизнес). Собирается вместе с сайтом,
 // поэтому цены и наличие всегда как на сайте. Адрес: https://kama-filtr.ru/yml.xml
@@ -28,6 +29,10 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
   const offers = products.map((p) => {
     const d = p.data;
     const label = brandLabel(p);
+    // старая цена по тем же честным правилам, что и пометка «Цена снижена» на сайте;
+    // Яндекс показывает скидку от 5 %, меньшую не передаём
+    const drop = priceDrop(p.id, d.price);
+    const oldprice = drop && drop.was >= d.price * 1.05 ? drop.was : 0;
     const desc = [
       `${fullName(p)}${label ? `, ${label}` : ''}.`,
       d.kind === 'analog' ? `Аналог. ${analogNote(p)}` : '',
@@ -37,6 +42,7 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
       `<offer id="${offerId(p.id)}" available="${d.inStock}">`,
       `<url>${xml(abs(productUrl(p)))}</url>`,
       `<price>${d.price}</price>`,
+      oldprice ? `<oldprice>${oldprice}</oldprice>` : '',
       `<currencyId>RUR</currencyId>`,
       `<categoryId>${catId.get(d.category.id)}</categoryId>`,
       ...d.images.slice(0, 5).map((i) => `<picture>${xml(abs(i))}</picture>`),

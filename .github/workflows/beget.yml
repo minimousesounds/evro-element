@@ -9,6 +9,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # раз в сутки, в 00:05 по Москве: снимаем истёкшие пометки «Цена снижена» и старые цены в yml.xml
+  schedule:
+    - cron: '5 21 * * *'
 
 permissions:
   contents: read
