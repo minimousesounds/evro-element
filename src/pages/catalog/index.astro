@@ -6,6 +6,8 @@ import LeadForm from '../../components/LeadForm.astro';
 import Icon from '../../components/Icon.astro';
 import machines from '../../data/machines.json';
 import { getCategories, getProducts, plural, machineProducts, machineUrl, type Machine } from '../../lib/catalog';
+import { updatedLabel } from '../../lib/priceHistory';
+const updated = updatedLabel();
 
 const categories = await getCategories();
 const products = await getProducts();
@@ -19,7 +21,7 @@ const imageOf = (id: string) => categories.find((c) => c.id === id)?.data.image 
 >
   <div class="container">
     <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог' }]} />
-    <div class="page-title"><h1>Каталог фильтров</h1><span class="page-title__sub">{categories.length} {plural(categories.length, ['категория', 'категории', 'категорий'])}</span></div>
+    <div class="page-title"><h1>Каталог фильтров</h1><span class="page-title__sub">{categories.length} {plural(categories.length, ['категория', 'категории', 'категорий'])}</span>{updated && <span class="page-title__sub">{updated}</span>}</div>
     <div class="stack">
       <p class="notice"><Icon name="info" size={18} />Многие фильтры в каталоге — аналоги, это указано в карточке. Аналог встаёт на место оригинала с тем же номером.</p>
       <div class="cats">

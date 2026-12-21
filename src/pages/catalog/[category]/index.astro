@@ -20,11 +20,13 @@ const title = category.data.seoTitle || `${category.data.title} — купить
 const description =
   category.data.seoDescription ||
   `${category.data.title}: ${positions(products.length)} в каталоге, цены и наличие. Поиск по артикулу, самовывоз в Набережных Челнах и отправка транспортной компанией.`;
+import { updatedLabel } from '../../../lib/priceHistory';
+const updated = updatedLabel();
 ---
 <Base title={title} description={description} image={products.find((p) => p.data.images.length)?.data.images[0]}>
   <div class="container">
     <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог', href: '/catalog/' }, { label: category.data.title }]} />
-    <div class="page-title"><h1>{category.data.title}</h1><span class="page-title__sub">{positions(products.length)}</span></div>
+    <div class="page-title"><h1>{category.data.title}</h1><span class="page-title__sub">{positions(products.length)}</span>{updated && <span class="page-title__sub">{updated}</span>}</div>
     <div class="listing">
       <aside class="side">
         <nav class="side__menu" aria-label="Категории">

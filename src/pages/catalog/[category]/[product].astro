@@ -5,6 +5,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
 import site from '../../../data/site.json';
+import { priceDrop, updatedLabel, dayMonth } from '../../../lib/priceHistory';
 import { getCategories, getProducts, categoryUrl, productUrl, productSeo, formatPrice, perUnit, isFilter, analogNote, fullName, type Product, type Category } from '../../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -25,6 +26,8 @@ const d = product.data;
 const seo = productSeo(product);
 const name = fullName(product);
 const analog = d.kind === 'analog';
+const drop = priceDrop(product.id, d.price);
+const updated = updatedLabel();
 const { Content } = await render(product);
 const hasDescription = Boolean(product.body?.trim());
 const specs = [
@@ -108,7 +111,13 @@ const ld = {
         )}
 
         <div class="buy">
-          <div class="buy__price">{formatPrice(d.price)} <small>{perUnit(d.unit)}{d.minQty > 1 ? `, от ${d.minQty} ${d.unit}` : ''}</small></div>
+          <div class="buy__price">{formatPrice(d.price)} {drop && <s class="price-was" data-until={drop.until}>{formatPrice(drop.was)}</s>} <small>{perUnit(d.unit)}{d.minQty > 1 ? `, от ${d.minQty} ${d.unit}` : ''}</small></div>
+          {(drop || updated) && (
+            <p class="buy__date">
+              {drop && <span class="buy__drop" data-until={drop.until}>Цена снижена {dayMonth(drop.since)}</span>}
+              {updated && <span>{updated}</span>}
+            </p>
+          )}
           <div class="buy__actions" data-cart-ctl={product.id} data-mode="page" data-analog={d.kind === 'analog' ? '1' : undefined} data-min={d.minQty > 1 ? d.minQty : undefined} data-sku={d.sku} data-title={d.title}
             data-price={d.price} data-url={productUrl(product)} data-image={d.images[0] ?? ''}>
             <span class="stepper" data-ctl-stepper>
@@ -192,6 +201,9 @@ const ld = {
   .copy:hover, .copy.is-copied { color: var(--text-primary); }
   .buy { display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 16px; background: var(--bg-surface); }
   .buy__price { font: 600 32px/36px var(--font); letter-spacing: -0.02em; }
+  .buy__price .price-was { font-size: 20px; line-height: 24px; letter-spacing: 0; }
+  .buy__date { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: -8px 0 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+  .buy__drop { color: var(--text-success); font-weight: 500; }
   .buy__price small { font: 400 14px/20px var(--font); letter-spacing: 0; color: var(--text-tertiary); margin-left: 6px; }
   .buy__actions { display: flex; gap: 12px; }
   .buy__add { flex: 1; }

@@ -50,3 +50,9 @@ document.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((list) => {
     });
   });
 });
+
+// Пометка «Цена снижена» висит месяц. Сайт собирается не каждый день, поэтому просроченные прячем здесь.
+const today = new Date().toLocaleDateString('sv');
+document.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => {
+  if (today > (el.dataset.until || '')) el.remove();
+});
