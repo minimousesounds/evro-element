@@ -3,7 +3,7 @@
   /* сайт только светлый: «only» запрещает браузерам (Chrome, DuckDuckGo на Android) самим затемнять страницу */
   color-scheme: only light;
   --bg-page: #f2f2ee; --bg-surface: #fff; --bg-subtle: #e8e8e2; --bg-inverse: #161616; --bg-inverse-subtle: #262624;
-  --bg-accent: #ffcc00; --bg-accent-hover: #f0b800; --bg-accent-subtle: #fff4c2; --bg-success-subtle: #e3f4ea; --bg-warning-subtle: #fdebd3;
+  --bg-accent: #ffcc00; --bg-accent-hover: #f0b800; --bg-accent-subtle: #fff4c2; --bg-success-subtle: #e3f4ea; --bg-warning-subtle: #fdebd3; --bg-sale: #1f6e47;
   --text-primary: #161616; --text-secondary: #5c5c57; --text-tertiary: #8c8c86; --text-inverse: #fff;
   --text-inverse-secondary: #a3a39d; --text-accent: #ffcc00; --text-success: #16803f; --text-danger: #c62a1f; --text-warning: #b2520a;
   --border-default: #dcdcd5; --border-strong: #161616; --border-inverse: #3a3a37;

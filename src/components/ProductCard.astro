@@ -7,9 +7,11 @@ const { product } = Astro.props;
 const d = product.data;
 const label = brandLabel(product);
 const drop = priceDrop(product.id, d.price);
+const pct = drop ? Math.round(((drop.was - d.price) / drop.was) * 100) : 0;
 ---
 <article class="pcard" data-product data-price={d.price} data-sku={d.sku} data-popular={d.popular ? '1' : undefined} data-offer={d.offer ? '1' : undefined}
   data-search={`${d.sku} ${d.title} ${d.brand}`.toLowerCase()}>
+  {drop && <span class="pcard__ribbon" data-until={drop.until} aria-hidden="true"><span>−{pct}&nbsp;%</span></span>}
   <a class="pcard__media" href={productUrl(product)} tabindex="-1" aria-hidden="true">
     {d.images[0]
       ? <img src={d.images[0]} alt="" width="256" height="188" loading="lazy" />
@@ -58,6 +60,10 @@ const drop = priceDrop(product.id, d.price);
   .pcard__stock--order { color: var(--text-warning); }
   .pcard__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
   .pcard__prices { display: grid; }
+  /* лента скидки в правом верхнем углу; карточка обрезает её по скруглению */
+  .pcard__ribbon { position: absolute; top: 0; right: 0; z-index: 2; width: 88px; height: 88px; overflow: hidden; pointer-events: none; }
+  .pcard__ribbon span { position: absolute; left: -22px; top: 13px; width: 167px; height: 26px; display: grid; place-items: center; transform: rotate(45deg);
+    background: var(--bg-sale); color: #fff; font: 600 13px/16px var(--font); box-shadow: 0 2px 4px rgb(0 0 0 / 0.16); }
   .pcard__price { font: 600 20px/24px var(--font); letter-spacing: -0.01em; white-space: nowrap; }
   @media (max-width: 600px) {
     .pcard__media { height: 148px; padding: 10px; }
@@ -68,6 +74,10 @@ const drop = priceDrop(product.id, d.price);
     .pcard__title { font: 500 14px/20px var(--font); }
     .pcard__foot { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 0; }
     .pcard__price { font-size: 18px; }
+    .pcard__prices { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+    .pcard__prices .price-was { font-size: 13px; }
+    .pcard__ribbon { width: 64px; height: 64px; }
+    .pcard__ribbon span { left: -16px; top: 9px; width: 122px; height: 20px; font-size: 11px; line-height: 14px; }
     .pcard__buy > * { flex: 1; }
     .pcard__qty { width: auto; }
   }
