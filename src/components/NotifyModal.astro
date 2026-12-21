@@ -1,0 +1,81 @@
+---
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+// «Сообщить о поступлении» для товара под заказ. Клиент оставляет телефон, отцу уходит письмо с товаром,
+// он перезванивает, когда товар приедет. Открывается кнопкой с атрибутом data-notify.
+interface Props { title: string; sku: string; price: string }
+const { title, sku, price } = Astro.props;
+---
+<dialog class="modal" id="notify" aria-labelledby="notify-title">
+  <form class="ym-hide-content modal__body" id="notify-form" novalidate data-title={title} data-sku={sku} data-price={price}>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="modal__head">
+      <div>
+        <h2 class="t-h3" id="notify-title">Сообщить о поступлении</h2>
+        <p class="muted small">Позвоним, когда товар приедет на склад, и отложим его для вас.</p>
+      </div>
+      <button class="icon-btn icon-btn--soft" type="button" data-close aria-label="Закрыть"><Icon name="close" size={20} /></button>
+    </div>
+    <p class="notify__item"><span class="mono">{sku}</span><span>{title}</span></p>
+    <label class="field">Имя<input name="name" autocomplete="name" /></label>
+    <label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" required /></label>
+    <label class="field">Сколько нужно<input name="qty" inputmode="numeric" placeholder="Необязательно" /></label>
+    <label class="check"><input type="checkbox" name="consent" required />Согласен на обработку персональных данных</label>
+    <button class="btn btn--l btn--block" type="submit">Сообщить мне</button>
+    <p class="error small" role="alert" hidden></p>
+  </form>
+  <div class="modal__body" id="notify-done" hidden>
+    <div class="modal__head">
+      <h2 class="t-h3">Готово, позвоним</h2>
+      <button class="icon-btn icon-btn--soft" type="button" data-close aria-label="Закрыть"><Icon name="close" size={20} /></button>
+    </div>
+    <p class="muted">Как только товар появится, позвоним. Если нужно срочно, звоните: <a href={'tel:' + site.phone.replace(/[^\d+]/g, '')}>{site.phone}</a>.</p>
+    <button class="btn btn--l btn--dark btn--block" type="button" data-close>Хорошо</button>
+  </div>
+</dialog>
+
+<script>
+  import { sendForm, formFields, isBot } from '../scripts/send';
+  const dlg = document.getElementById('notify') as HTMLDialogElement | null;
+  if (dlg) {
+    const form = document.getElementById('notify-form') as HTMLFormElement;
+    const done = document.getElementById('notify-done')!;
+    const err = form.querySelector<HTMLElement>('.error')!;
+    document.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('[data-notify]')) return;
+      form.hidden = false;
+      done.hidden = true;
+      err.hidden = true;
+      dlg.showModal();
+    });
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) return form.reportValidity();
+      if (isBot(form)) return;
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.disabled = true;
+      const { title, sku, price } = form.dataset;
+      const res = await sendForm(`Сообщить о поступлении: ${sku}`, {
+        'Товар': `${title} (${sku})`,
+        'Цена на сайте': price ?? '',
+        ...formFields(form, { name: 'Имя', phone: 'Телефон', qty: 'Сколько нужно' }),
+      });
+      btn.disabled = false;
+      if (!res.ok) {
+        err.textContent = res.error!;
+        err.hidden = false;
+        return;
+      }
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .notify__item { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 14px; line-height: 20px; }
+  .notify__item .mono { color: var(--text-tertiary); }
+</style>

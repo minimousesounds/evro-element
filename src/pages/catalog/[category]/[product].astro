@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
+import NotifyModal from '../../../components/NotifyModal.astro';
 import site from '../../../data/site.json';
 import { priceDrop, updatedLabel, dayMonth } from '../../../lib/priceHistory';
 import { getCategories, getProducts, categoryUrl, productUrl, productSeo, formatPrice, perUnit, isFilter, analogNote, fullName, type Product, type Category } from '../../../lib/catalog';
@@ -128,6 +129,9 @@ const ld = {
             <button class="btn btn--l buy__add" type="button" data-ctl-add><Icon name="plus" size={20} />Добавить в корзину</button>
             <a class="btn btn--l btn--dark buy__add" href="/cart/" data-ctl-go hidden><Icon name="check" size={20} />В корзине, оформить</a>
           </div>
+          {!d.inStock && !site.ordersPaused && (
+            <p class="buy__notify">Сейчас нет на складе, привезём под заказ. <button class="text-link" type="button" data-notify><Icon name="bell" size={18} />Сообщить о поступлении</button></p>
+          )}
           {site.ordersPaused ? (
             <>
               {/* пока оформление на паузе, этот товар можно купить на Ozon с онлайн-оплатой */}
@@ -185,6 +189,7 @@ const ld = {
       </section>
     )}
   </div>
+  {!d.inStock && !site.ordersPaused && <NotifyModal title={d.title} sku={d.sku} price={`${formatPrice(d.price)} ${perUnit(d.unit)}`} />}
 </Base>
 
 <style>
@@ -206,6 +211,8 @@ const ld = {
   .buy__drop { color: var(--text-success); font-weight: 500; }
   .buy__price small { font: 400 14px/20px var(--font); letter-spacing: 0; color: var(--text-tertiary); margin-left: 6px; }
   .buy__actions { display: flex; gap: 12px; }
+  .buy__notify { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+  .buy__notify .text-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; }
   .buy__add { flex: 1; }
   .conds { list-style: none; margin: 0; padding: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
   .conds li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 28px; }
