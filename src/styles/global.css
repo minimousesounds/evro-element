@@ -18,7 +18,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 16px/24px var(--font); color: var(--text-primary); background: var(--bg-page); }
-body.mega-open main, body.mega-open footer { filter: brightness(0.6); transition: filter 0.15s; }
+/* затемнение под мега-меню: сплошной слой под шапкой (z-index 30), а не filter, который темнил только картинки */
+body.mega-open::after { content: ''; position: fixed; inset: 0; z-index: 29; background: rgb(22 22 22 / 0.4); }
 [hidden] { display: none !important; }
 /* ловушка для ботов в формах */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

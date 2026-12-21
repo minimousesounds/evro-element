@@ -116,6 +116,8 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
     if (!mega.hidden && !mega.contains(e.target as Node)) setMega(false);
   });
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setMega(false));
+  // при прокрутке страницы меню закрывается
+  addEventListener('scroll', () => !mega.hidden && setMega(false), { passive: true });
 
   const drawer = document.getElementById('drawer') as HTMLDialogElement;
   document.querySelectorAll('[data-drawer-open]').forEach((b) => b.addEventListener('click', () => drawer.showModal()));
