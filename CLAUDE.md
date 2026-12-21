@@ -45,7 +45,7 @@
 - Локальная сборка под подпапку в Git Bash: `MSYS_NO_PATHCONV=1 SITE_BASE=/evro-element/ ...`, иначе путь превращается в путь на диске.
 
 ## Боевой хостинг
-- С 29.11.2026 REG.RU, тариф «Хост-А» (388 ₽/мес, оплачен до 29.12.2026, автопродление без карты не сработает), тот же аккаунт, что и домен (почта отца). Сервер server244.hosting.reg.ru, 31.31.198.39, панель ispmanager, папка сайта `www/kama-filtr.ru`, PHP 8.3. DNS на ns1/ns2.hosting.reg.ru, записи (A, AAAA, MX, SPF) правятся в ispmanager.
+- С 29.11.2026 REG.RU, тариф «Хост-А» (21.12.2026 отец оплатил счёт на продление на 12 месяцев, 3957 ₽, то есть до 29.12.2027; автопродление без карты не сработает), тот же аккаунт, что и домен (почта отца). Сервер server244.hosting.reg.ru, 31.31.198.39, панель ispmanager, папка сайта `www/kama-filtr.ru`, PHP 8.3. DNS на ns1/ns2.hosting.reg.ru, записи (A, AAAA, MX, SPF) правятся в ispmanager.
 - SSL Let's Encrypt (`kama-filtr.ru_le1`) и переход с http на https включены в настройках сайта в ispmanager.
 - Выкладка: `.github/workflows/beget.yml` (название от прежнего хостинга), FTP-Deploy по FTPS, секреты BEGET_FTP_*, переменная BEGET_DIR=`www/kama-filtr.ru/`.
 - `.htaccess` собирает сайт: `src/pages/main.htaccess.ts` (www → без www, старые адреса). В `public/` файла нет, скрипты и бот пишут только redirects.json.
