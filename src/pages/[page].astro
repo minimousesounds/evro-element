@@ -13,7 +13,7 @@ const { entry } = Astro.props;
 // в юридических текстах реквизиты подставляются из настроек, чтобы не расходились с подвалом
 const tokens: Record<string, string> = {
   '{продавец}': site.legalFullName, '{продавец кратко}': site.legalName, '{инн}': site.inn, '{огрнип}': site.ogrn,
-  '{адрес}': site.legalAddress, '{почта}': site.email, '{телефон}': site.phone, '{магазин}': site.name,
+  '{адрес}': site.legalAddress, '{адрес магазина}': [`г. ${site.city}`, site.address, site.office].filter(Boolean).join(', '), '{почта}': site.email, '{телефон}': site.phone, '{магазин}': site.name,
   '{сайт}': new URL('/', Astro.site).href.replace(/\/$/, ''),
 };
 const html = Object.entries(tokens).reduce((h, [k, v]) => h.replaceAll(k, v), entry.rendered?.html ?? '');
@@ -29,7 +29,7 @@ const phoneHref = 'tel:' + site.phone.replace(/[^\d+]/g, '');
         <address class="card contacts">
           <div><span class="tertiary">Телефон</span><a class="contacts__phone" href={phoneHref}>{site.phone}</a></div>
           <div><span class="tertiary">Почта</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
-          <div><span class="tertiary">Адрес</span><span>г. {site.city}, {site.address}</span></div>
+          <div><span class="tertiary">Адрес</span><span>г. {[site.city, site.address, site.office].filter(Boolean).join(', ')}</span></div>
           <div><span class="tertiary">Режим работы</span><span>{site.hours}, Сб–Вс выходной</span></div>
         </address>
       ) : (

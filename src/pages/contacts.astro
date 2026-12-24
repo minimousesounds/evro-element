@@ -21,7 +21,7 @@ const mapQuery = encodeURIComponent(`${site.city}, ${site.addressShort}`);
           <Messengers />
         </div>
         <div class="info__row"><Icon name="mail" size={22} /><span><span class="tertiary small">Почта</span><a href={`mailto:${site.email}`}>{site.email}</a></span></div>
-        <div class="info__row"><Icon name="pin" size={22} /><span><span class="tertiary small">Адрес</span><span>г. {site.city}, {site.address}</span></span></div>
+        <div class="info__row"><Icon name="pin" size={22} /><span><span class="tertiary small">Адрес</span><span>г. {[site.city, site.address, site.office].filter(Boolean).join(', ')}</span></span></div>
         <div class="info__row"><Icon name="clock" size={22} /><span><span class="tertiary small">Режим работы</span><span>{site.hours}, Сб–Вс выходной</span></span></div>
       </address>
       <div class="map">

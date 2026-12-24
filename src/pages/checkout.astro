@@ -42,7 +42,7 @@ import site from '../data/site.json';
         <fieldset class="card stack">
           <legend><h4>Доставка</h4></legend>
           <label class="opt"><input type="radio" name="delivery" value="Транспортная компания" checked /><span><b>Транспортная компания</b><small>Отправим в ваш город, передадим номер отправления</small></span><em>По тарифу ТК</em></label>
-          <label class="opt"><input type="radio" name="delivery" value="Самовывоз" /><span><b>Самовывоз</b><small>{site.city}, {site.address}, {site.hours}</small></span><em>Бесплатно</em></label>
+          <label class="opt"><input type="radio" name="delivery" value="Самовывоз" /><span><b>Самовывоз</b><small>{[site.city, site.address, site.office, site.hours].filter(Boolean).join(', ')}</small></span><em>Бесплатно</em></label>
           <div class="two" data-address>
             <label class="field">Город<input name="city" placeholder="Начните вводить название" /></label>
             <label class="field">Адрес или пункт выдачи<input name="address" placeholder="Улица и дом" /></label>
@@ -52,7 +52,7 @@ import site from '../data/site.json';
           <legend><h4>Оплата</h4></legend>
           <p class="muted small pay-note">Оплата не на сайте. Проверим наличие, посчитаем доставку и пришлём счёт на точную сумму. Заказ отправляем после оплаты.</p>
           <label class="opt" data-pay="invoice"><input type="radio" name="payment" value="По счёту" checked /><span><b>По счёту</b><small>Пришлём счёт на почту. Оплатить можно с расчётного счёта организации или в приложении любого банка. Организациям передадим закрывающие документы</small></span></label>
-          <label class="opt" data-pay="pickup"><input type="radio" name="payment" value="При получении" /><span><b>При получении в офисе</b><small data-pickup-hint>Наличными или картой. Доступно только при самовывозе</small></span></label>
+          <label class="opt" data-pay="pickup"><input type="radio" name="payment" value="При получении" /><span><b>При получении</b><small data-pickup-hint>Наличными или картой. Доступно только при самовывозе</small></span></label>
         </fieldset>
         <fieldset class="card stack">
           <legend><h4>Комментарий к заказу</h4></legend>
@@ -94,12 +94,12 @@ import site from '../data/site.json';
     form.querySelectorAll<HTMLElement>('[data-org]').forEach((el) => (el.hidden = !org));
     const pickup = radio('delivery').value === 'Самовывоз';
     form.querySelector<HTMLElement>('[data-address]')!.hidden = pickup;
-    // оплата при получении возможна только в офисе
+    // оплата при получении возможна только при самовывозе
     const cash = payInput('pickup');
     cash.disabled = !pickup;
     cash.closest('.opt')!.classList.toggle('opt--disabled', !pickup);
     if (!pickup && cash.checked) payInput('invoice').checked = true;
-    // почта нужна для счёта; при оплате в офисе можно без неё
+    // почта нужна для счёта; при оплате на месте можно без неё
     const email = form.elements.namedItem('email') as HTMLInputElement;
     email.required = !cash.checked;
     form.querySelector('[data-email-hint]')!.textContent = cash.checked ? 'Необязательно. Без почты позвоним, когда заказ будет готов' : 'Пришлём на неё счёт и номер отправления';
