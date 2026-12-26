@@ -1,0 +1,52 @@
+---
+// Закреплённая покупка на телефоне (Figma: Buy bar). Видна, пока кнопка покупки на странице не на экране.
+// Сама в корзину ничего не пишет: нажимает основную кнопку страницы, поэтому количество и цена всегда совпадают.
+interface Props { price: string; inStock: boolean }
+const { price, inStock } = Astro.props;
+import Icon from './Icon.astro';
+---
+<div class="buybar" data-buybar hidden>
+  <div class="buybar__info"><b>{price}</b><span class:list={{ 'is-order': !inStock }} data-buybar-status data-default={inStock ? 'В наличии' : 'Под заказ'}>{inStock ? 'В наличии' : 'Под заказ'}</span></div>
+  <button class="btn" type="button" data-buybar-add><Icon name="plus" size={20} />В корзину</button>
+  <a class="btn btn--dark" href="/cart/" data-buybar-go hidden>Оформить</a>
+</div>
+
+<script>
+  import { readCart } from '../scripts/cart';
+  const bar = document.querySelector<HTMLElement>('[data-buybar]');
+  const ctl = document.querySelector<HTMLElement>('[data-cart-ctl][data-mode="page"]');
+  if (bar && ctl) {
+    const status = bar.querySelector<HTMLElement>('[data-buybar-status]')!;
+    const add = bar.querySelector<HTMLElement>('[data-buybar-add]')!;
+    const go = bar.querySelector<HTMLElement>('[data-buybar-go]')!;
+    const sync = () => {
+      const qty = readCart().find((i) => i.id === ctl.dataset.cartCtl)?.qty ?? 0;
+      status.textContent = qty ? `В корзине: ${qty}` : status.dataset.default!;
+      status.classList.toggle('is-order', !qty && status.dataset.default === 'Под заказ');
+      add.hidden = qty > 0;
+      go.hidden = qty === 0;
+    };
+    add.addEventListener('click', () => ctl.querySelector<HTMLElement>('[data-ctl-add]')!.click());
+    document.addEventListener('cart:change', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+    document.body.classList.add('has-buybar');
+    new IntersectionObserver(([e]) => (bar.hidden = e.isIntersecting), { threshold: 0.6 }).observe(ctl);
+  }
+</script>
+
+<style is:global>
+  .buybar { display: none; }
+  @media (max-width: 600px) {
+    .buybar { position: fixed; z-index: 28; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-default); background: var(--bg-surface); }
+    .buybar__info { flex: 1; min-width: 0; display: grid; }
+    .buybar__info b { font: 600 20px/24px var(--font); white-space: nowrap; }
+    .buybar__info span { font: 500 12px/16px var(--font); color: var(--text-success); }
+    .buybar__info .is-order { color: var(--text-warning); }
+    .buybar .btn { width: 200px; flex: none; }
+    .has-buybar { padding-bottom: 69px; }
+    .has-buybar:not(.cookie-open):has(.buybar:not([hidden])) { --dock: 69px !important; }
+    .cookie-open .buybar { display: none; }
+  }
+</style>

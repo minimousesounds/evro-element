@@ -204,6 +204,28 @@ main { padding-bottom: var(--section); }
 @media (max-width: 1100px) { .cart { grid-template-columns: 1fr; gap: 16px; } .cart > aside { position: static; } }
 
 /* Подсказки города и адреса */
+/* подсказки в поиске по сайту: src/scripts/search-suggest.ts */
+.search { position: relative; }
+.sugg { position: absolute; z-index: 25; top: calc(100% + 4px); left: -1px; right: -1px; padding: 8px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-surface);
+  box-shadow: 0 16px 40px -12px rgb(22 22 22 / 0.24); font: 400 14px/20px var(--font); text-align: left; }
+.sugg a { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; }
+.sugg a:hover, .sugg a[aria-selected="true"] { background: var(--bg-page); }
+.sugg b { font-weight: 500; }
+.sugg hr { height: 1px; margin: 4px 0; border: 0; background: var(--border-default); }
+.sugg .sugg__cat, .sugg .sugg__all { padding: 10px 12px; }
+.sugg__cat b, .sugg__all b { flex: 1; }
+.sugg__cat span { color: var(--text-tertiary); white-space: nowrap; }
+.sugg__pic { width: 48px; height: 48px; flex: none; border-radius: 8px; background: var(--bg-surface); overflow: hidden; }
+.sugg__pic:empty { background: var(--bg-subtle); }
+.sugg__pic img { display: block; }
+.sugg__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sugg__text b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sugg__text .mono { font-size: 12px; line-height: 16px; }
+.sugg__right { display: grid; gap: 2px; justify-items: end; white-space: nowrap; }
+.sugg__right span { font: 500 12px/16px var(--font); }
+.sugg .is-stock { color: var(--text-success); }
+.sugg .is-order { color: var(--text-warning); }
+
 .suggest { position: relative; }
 .suggest__list { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--bg-surface);
   border: 1px solid var(--border-default); border-radius: var(--radius-sm); box-shadow: 0 12px 32px -8px rgb(22 22 22 / 0.16); max-height: 280px; overflow-y: auto; }

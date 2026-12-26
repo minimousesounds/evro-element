@@ -36,6 +36,13 @@ export const GET: APIRoute = () => {
     '',
     'ErrorDocument 404 /404.html',
     '',
+    '# Страницы и цены браузер каждый раз сверяет с сервером, иначе покупатель может увидеть старую цену',
+    '<IfModule mod_headers.c>',
+    '<FilesMatch "\\.(html|json|xml)$">',
+    'Header set Cache-Control "no-cache"',
+    '</FilesMatch>',
+    '</IfModule>',
+    '',
   ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

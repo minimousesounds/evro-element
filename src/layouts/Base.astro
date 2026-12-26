@@ -12,6 +12,7 @@ import Header from '../components/Header.astro';
 import OrderNotice from '../components/OrderNotice.astro';
 import Footer from '../components/Footer.astro';
 import CallbackModal from '../components/CallbackModal.astro';
+import CookieNotice from '../components/CookieNotice.astro';
 
 interface Props {
   title: string;
@@ -78,20 +79,25 @@ const business = {
     <slot name="head" />
     {metrika && (
       <script is:inline define:vars={{ metrika }}>
+        // включается только с согласия посетителя, спрашивает CookieNotice.astro
+        window.eeMetrika = function () {
+        window.eeMetrika = function () {};
         (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
           for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) return; }
           k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
         })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + metrika, 'ym');
         ym(Number(metrika), 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
         // Вебвизор не записывает, что человек печатает в формах (имя, телефон, почта, адрес)
-        document.addEventListener('DOMContentLoaded', function () {
+        var protect = function () {
           document.querySelectorAll('form:not([role=search]) input, form:not([role=search]) textarea').forEach(function (el) { el.classList.add('ym-disable-keys'); });
-        });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', protect); else protect();
+        };
+        try { if (localStorage.getItem('ee-metrika') === 'yes') window.eeMetrika(); } catch (e) { /* хранилище закрыто: считаем отказом */ }
       </script>
     )}
   </head>
   <body>
-    {metrika && <noscript><div><img src={`https://mc.yandex.ru/watch/${metrika}`} style="position:absolute; left:-9999px;" alt="" /></div></noscript>}
     <OrderNotice />
     <Header phoneHref={phoneHref} />
     <main>
@@ -99,18 +105,20 @@ const business = {
     </main>
     <Footer phoneHref={phoneHref} />
     <CallbackModal />
+    {metrika && <CookieNotice />}
     <div class="toast" id="toast" role="status" hidden></div>
     <script>
       import '../scripts/goals';
       import '../scripts/cart';
       import '../scripts/phone';
       import '../scripts/ui';
+      import '../scripts/search-suggest';
     </script>
   </body>
 </html>
 
 <style is:global>
-  .toast { position: fixed; right: 32px; bottom: 32px; z-index: 50; display: flex; gap: 16px; align-items: center; width: 436px; max-width: calc(100vw - 32px);
+  .toast { position: fixed; right: 32px; bottom: calc(32px + var(--dock, 0px)); z-index: 50; display: flex; gap: 16px; align-items: center; width: 436px; max-width: calc(100vw - 32px);
     padding: 16px; border-radius: var(--radius-md); background: var(--bg-inverse); color: var(--text-inverse); font-size: 14px; line-height: 20px;
     box-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.2); }
   .toast[hidden] { display: none; }
@@ -123,7 +131,7 @@ const business = {
     color: var(--text-inverse-secondary); cursor: pointer; }
   .toast__close:hover { background: var(--bg-inverse-subtle); color: var(--text-inverse); }
   @media (max-width: 600px) {
-    .toast { left: 16px; right: 16px; bottom: 16px; width: auto; max-width: none; gap: 12px; padding: 12px 12px 12px 16px; }
+    .toast { left: 16px; right: 16px; bottom: calc(16px + var(--dock, 0px)); width: auto; max-width: none; gap: 12px; padding: 12px 12px 12px 16px; }
     .toast__thumb { display: none; }
   }
 </style>

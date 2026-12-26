@@ -1,0 +1,58 @@
+---
+// Плашка про cookie (Figma: Cookie notice). Метрика включается только после «Разрешить», выбор хранится в браузере.
+// Изменить выбор можно на странице /cookies/ кнопкой [data-cookie-ask].
+---
+<section class="cookie" data-cookie aria-label="Файлы cookie" hidden>
+  <p>Можно включить Яндекс Метрику? Она использует cookie и помогает понять, что на сайте неудобно. <a href="/cookies/">Подробнее о cookie</a></p>
+  <div class="cookie__btns">
+    <button class="btn btn--s btn--dark" type="button" data-cookie-yes>Разрешить</button>
+    <button class="btn btn--s btn--outline" type="button" data-cookie-no>Отказаться</button>
+  </div>
+</section>
+
+<script>
+  const KEY = 'ee-metrika';
+  const box = document.querySelector<HTMLElement>('[data-cookie]')!;
+  const show = (open: boolean) => {
+    box.hidden = !open;
+    document.body.classList.toggle('cookie-open', open);
+    // всплывашка «Добавлено в корзину» поднимается над плашкой
+    document.body.style.setProperty('--dock', open ? `${box.offsetHeight}px` : '0px');
+  };
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return 'no';
+    }
+  };
+  const choose = (v: 'yes' | 'no') => {
+    const before = read();
+    localStorage.setItem(KEY, v);
+    show(false);
+    if (v === 'yes') return (window as unknown as { eeMetrika?: () => void }).eeMetrika?.();
+    // отказ: убираем то, что Метрика уже сохранила в браузере
+    for (const k of Object.keys(localStorage)) if (k.startsWith('_ym')) localStorage.removeItem(k);
+    for (const c of document.cookie.split('; ')) {
+      const name = c.split('=')[0];
+      if (name.startsWith('_ym')) for (const d of ['', `; domain=.${location.hostname}`]) document.cookie = `${name}=; max-age=0; path=/${d}`;
+    }
+    if (before === 'yes') location.reload(); // счётчик на этой странице уже работает, останавливаем
+  };
+  box.querySelector('[data-cookie-yes]')!.addEventListener('click', () => choose('yes'));
+  box.querySelector('[data-cookie-no]')!.addEventListener('click', () => choose('no'));
+  document.addEventListener('click', (e) => (e.target as HTMLElement).closest('[data-cookie-ask]') && show(true));
+  if (!read()) show(true);
+</script>
+
+<style>
+  .cookie { position: fixed; z-index: 40; left: 0; right: 0; bottom: 24px; margin: 0 auto; display: flex; gap: 32px; align-items: center; width: min(1280px, 100% - 160px);
+    padding: 16px 16px 16px 24px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: 0 16px 40px -8px rgb(22 22 22 / 0.2); }
+  .cookie p { flex: 1; margin: 0; font-size: 14px; line-height: 20px; }
+  .cookie__btns { display: flex; gap: 8px; flex: none; }
+  @media (max-width: 1100px) { .cookie { width: calc(100% - 48px); } }
+  @media (max-width: 600px) {
+    .cookie { flex-direction: column; align-items: stretch; gap: 16px; bottom: 16px; width: calc(100% - 32px); padding: 16px; }
+    .cookie__btns .btn { flex: 1; }
+  }
+</style>

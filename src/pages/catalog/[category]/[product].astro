@@ -5,6 +5,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
 import NotifyModal from '../../../components/NotifyModal.astro';
+import BuyBar from '../../../components/BuyBar.astro';
 import Messengers from '../../../components/Messengers.astro';
 import site from '../../../data/site.json';
 import { priceDrop, updatedLabel, dayMonth } from '../../../lib/priceHistory';
@@ -197,6 +198,7 @@ const ld = {
       </section>
     )}
   </div>
+  <BuyBar price={formatPrice(d.price)} inStock={d.inStock} />
   {!d.inStock && !site.ordersPaused && <NotifyModal title={d.title} sku={d.sku} price={`${formatPrice(d.price)} ${perUnit(d.unit)}`} />}
 </Base>
 

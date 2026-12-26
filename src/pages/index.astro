@@ -5,7 +5,7 @@ import CategoryCard from '../components/CategoryCard.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
-import { getCategories, getProducts, productUrl, formatPrice, brandLabel } from '../lib/catalog';
+import { getCategories, getProducts, productUrl, formatPrice, brandLabel, isFilter } from '../lib/catalog';
 
 const categories = await getCategories();
 const products = await getProducts();
@@ -18,8 +18,15 @@ const rest = categories.filter((c) => !withImage.includes(c));
 const popular = products.filter((p) => p.data.popular);
 const offers = products.filter((p) => p.data.offer);
 const featured = (popular.length ? popular : products.filter((p) => p.data.images.length)).slice(0, 8);
-const hero = products.find((p) => p.data.images.length && p.data.popular) ?? products.find((p) => p.data.images.length);
-const tags = products.filter((p) => p.data.images.length).slice(0, 5).map((p) => p.data.sku);
+// товар первого экрана с фото без фона; если его сняли с продажи, берём другой фильтр с обычным фото на белом
+const HERO = { id: 'sp926m', image: '/hero/sp926m.webp' };
+const filters = products.filter((p) => p.data.images.length && p.data.inStock && isFilter(p));
+const hero = filters.find((p) => p.id === HERO.id) ?? filters[0];
+const heroCut = hero?.id === HERO.id;
+const heroImage = heroCut ? HERO.image : hero?.data.images[0];
+// «Часто ищут»: список из макета, снятые с продажи товары заменяются другими фильтрами
+const TAGS = ['sp926m', 'sp677', 'hf5615', 'as1503', 'sp1553m'];
+const tags = [...new Set([...TAGS.flatMap((id) => products.find((p) => p.id === id) ?? []), ...filters])].slice(0, 5).map((p) => p.data.sku);
 const years = new Date().getFullYear() - site.foundingYear;
 ---
 <Base
@@ -42,18 +49,26 @@ const years = new Date().getFullYear() - site.foundingYear;
       )}
     </div>
     {hero && (
-      <div class="hero__visual" aria-hidden="true">
+      <div class="hero__visual">
         <span class="hero__circle"></span>
-        <img class="hero__img" src={hero.data.images[0]} alt="" width="460" height="460" />
+        <img class:list={['hero__img', { 'hero__img--cut': heroCut }]} src={heroImage} alt="" width="460" height="460" />
         <div class="hero__stat"><b>{years} лет</b><span>подбираем фильтры</span></div>
-        <a class="hero__product" href={productUrl(hero)} tabindex="-1">
-          <span class="hero__product-text">
+        <div class="hero__product">
+          <a class="hero__product-text" href={productUrl(hero)}>
             <span class="hero__product-meta"><span class="mono">{hero.data.sku}</span> {brandLabel(hero)}</span>
             <span class="hero__product-name">{hero.data.title}</span>
             <span class="hero__product-price">{formatPrice(hero.data.price)}</span>
-          </span>
-          <span class="btn"><Icon name="plus" size={20} />В корзину</span>
-        </a>
+          </a>
+          <div class="hero__buy" data-cart-ctl={hero.id} data-sku={hero.data.sku} data-title={hero.data.title} data-analog={hero.data.kind === 'analog' ? '1' : undefined}
+            data-price={hero.data.price} data-url={productUrl(hero)} data-image={hero.data.images[0]} data-min={hero.data.minQty > 1 ? hero.data.minQty : undefined}>
+            <button class="btn" type="button" data-ctl-add><Icon name="plus" size={20} />В корзину</button>
+            <span class="stepper hero__qty" data-ctl-stepper hidden>
+              <button type="button" data-ctl-step="-1" aria-label="Меньше"><span class="i-minus"><Icon name="minus" size={20} /></span><span class="i-trash"><Icon name="trash" size={20} /></span></button>
+              <input type="number" inputmode="numeric" min="0" max="9999" aria-label={`Количество ${hero.data.sku} в корзине`} />
+              <button type="button" data-ctl-step="1" aria-label="Больше"><Icon name="plus" size={20} /></button>
+            </span>
+          </div>
+        </div>
       </div>
     )}
   </section>
@@ -143,12 +158,16 @@ const years = new Date().getFullYear() - site.foundingYear;
   .hero__circle { position: absolute; width: 420px; height: 420px; left: 80px; top: 40px; border-radius: 50%; background: var(--bg-accent); }
   .hero__circle::after { content: ""; position: absolute; inset: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(22 22 22 / 0.12); }
   .hero__img { position: absolute; width: 460px; height: 460px; left: 60px; top: 20px; object-fit: contain; mix-blend-mode: multiply; }
+  /* фото без фона показываем в своих цветах, обычное на белом смешиваем с кругом */
+  .hero__img--cut { width: 370px; height: 370px; left: 105px; top: 60px; mix-blend-mode: normal; }
   .hero__stat { position: absolute; top: 24px; right: 24px; display: grid; gap: 2px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--bg-inverse); }
   .hero__stat b { font: 600 24px/30px var(--font); color: var(--text-inverse); }
   .hero__stat span { font: 500 12px/16px var(--font); color: var(--text-inverse-secondary); }
   .hero__product { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 16px; align-items: center; padding: 16px 16px 16px 20px; border-radius: var(--radius-md);
-    background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-default), 0 16px 40px -12px rgb(22 22 22 / 0.12); text-decoration: none; }
-  .hero__product-text { display: grid; gap: 4px; }
+    background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-default), 0 16px 40px -12px rgb(22 22 22 / 0.12); }
+  .hero__product-text { display: grid; gap: 4px; text-decoration: none; }
+  .hero__qty { width: 148px; height: 44px; }
+  .hero__qty input { flex: 1; min-width: 0; }
   .hero__product-meta { font: 500 12px/16px var(--font); color: var(--text-tertiary); }
   .hero__product-meta .mono { color: var(--text-primary); }
   .hero__product-name { font-weight: 500; }
@@ -186,6 +205,7 @@ const years = new Date().getFullYear() - site.foundingYear;
     .hero__visual { width: auto; height: 340px; }
     .hero__circle { width: 300px; height: 300px; left: auto; right: 48px; top: 20px; }
     .hero__img { width: 320px; height: 320px; left: auto; right: 38px; top: 10px; }
+    .hero__img--cut { width: 270px; height: 270px; right: 63px; top: 30px; }
     .hero__stat { right: auto; left: 24px; }
     .cats-img { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cats-text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
