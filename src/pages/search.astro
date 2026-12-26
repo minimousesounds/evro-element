@@ -22,17 +22,18 @@ const products = await getProducts();
 </Base>
 
 <script>
-  const q = (new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
-  const norm = (s: string) => s.replace(/[\s\-_.\/]+/g, '');
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-product]')];
-  let found = 0;
-  for (const c of cards) {
-    const hay = c.dataset.search || '';
-    const ok = !q || hay.includes(q) || norm(hay).includes(norm(q));
-    c.hidden = !ok;
-    if (ok) found++;
+  import { createSearch } from '../scripts/match';
+  const q = (new URLSearchParams(location.search).get('q') || '').trim();
+  const grid = document.getElementById('search-grid')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('[data-product]')];
+  const { hits, exact } = createSearch(cards.map((c) => c.dataset.search || ''))(q);
+  cards.forEach((c) => (c.hidden = true));
+  for (const i of hits) {
+    cards[i].hidden = false;
+    grid.append(cards[i]); // лучшие совпадения первыми
   }
-  document.getElementById('search-sub')!.textContent = q ? `по запросу «${q}»: ${found}` : '';
+  const found = hits.length;
+  document.getElementById('search-sub')!.textContent = !q ? '' : found && !exact ? `точно по запросу «${q}» ничего нет, показываем похожее: ${found}` : `по запросу «${q}»: ${found}`;
   document.getElementById('search-empty')!.hidden = found > 0;
   document.querySelectorAll<HTMLInputElement>('input[name="q"]').forEach((i) => (i.value = q));
 </script>

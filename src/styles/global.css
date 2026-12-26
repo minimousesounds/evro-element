@@ -97,6 +97,8 @@ main { padding-bottom: var(--section); }
 .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 16px/24px var(--font); color: var(--text-primary); }
 .search input::placeholder { color: var(--text-tertiary); }
 .search input::-webkit-search-cancel-button { display: none; }
+/* иконка в строке с текстом не сжимается на узком экране */
+.icon { flex: none; }
 .search__icon { color: var(--text-tertiary); flex: none; }
 .search--l { height: 64px; padding: 0 8px 0 20px; border: 2px solid var(--border-strong); border-radius: var(--radius-md); }
 .search--l input { font-size: 18px; line-height: 28px; }

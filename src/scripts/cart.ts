@@ -1,4 +1,6 @@
 // Корзина хранится в браузере покупателя (localStorage), сервера нет.
+import { goal, ecommerce } from './goals';
+
 export interface CartItem {
   id: string;
   sku: string;
@@ -205,7 +207,10 @@ document.addEventListener('click', (e) => {
   if (!target.closest('[data-ctl-add]')) return;
   const min = minOf(ctl);
   const qty = ctl.dataset.mode === 'page' ? Math.min(MAX_QTY, Math.max(min, Number(input.value) || min)) : min;
-  addToCart(itemOf(ctl), qty);
+  const item = itemOf(ctl);
+  addToCart(item, qty);
+  goal('add_to_cart', { sku: item.sku });
+  ecommerce({ add: { products: [{ id: item.id, name: `${item.title} ${item.sku}`, price: item.price, quantity: qty }] } });
   toast(`${ctl.dataset.title} ${ctl.dataset.sku}`, ctl.dataset.image || '');
 });
 

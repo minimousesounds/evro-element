@@ -36,6 +36,7 @@ const { title, sku, price } = Astro.props;
 
 <script>
   import { sendForm, formFields, isBot } from '../scripts/send';
+  import { goal } from '../scripts/goals';
   const dlg = document.getElementById('notify') as HTMLDialogElement | null;
   if (dlg) {
     const form = document.getElementById('notify-form') as HTMLFormElement;
@@ -68,6 +69,7 @@ const { title, sku, price } = Astro.props;
         err.hidden = false;
         return;
       }
+      goal('notify', { sku });
       form.reset();
       form.hidden = true;
       done.hidden = false;

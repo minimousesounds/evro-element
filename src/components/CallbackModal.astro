@@ -35,6 +35,7 @@ const hasMsg = Boolean((site as any).telegram || (site as any).whatsapp || (site
 
 <script>
   import { sendForm, formFields, isBot } from '../scripts/send';
+  import { goal } from '../scripts/goals';
   const dlg = document.getElementById('callback') as HTMLDialogElement;
   const form = document.getElementById('callback-form') as HTMLFormElement;
   const done = document.getElementById('callback-done')!;
@@ -63,6 +64,7 @@ const hasMsg = Boolean((site as any).telegram || (site as any).whatsapp || (site
       err.hidden = false;
       return;
     }
+    goal('callback');
     form.reset();
     form.hidden = true;
     done.hidden = false;

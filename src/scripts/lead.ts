@@ -1,5 +1,6 @@
 // Короткие формы (подбор фильтра, «Напишите нам»): письмо владельцу через sendForm.
 import { sendForm, formFields, isBot } from './send';
+import { goal } from './goals';
 
 document.querySelectorAll<HTMLFormElement>('form[data-lead]').forEach((form) => {
   if (form.dataset.bound) return;
@@ -16,7 +17,10 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead]').forEach((form) => 
       formFields(form, { name: 'Имя', phone: 'Телефон', comment: 'Артикул, техника или вопрос' }),
     );
     if (btn) btn.disabled = false;
-    if (res.ok) form.reset();
+    if (res.ok) {
+      goal('lead');
+      form.reset();
+    }
     if (msg) {
       msg.textContent = res.ok ? 'Спасибо! Перезвоним в рабочее время.' : res.error!;
       msg.hidden = false;

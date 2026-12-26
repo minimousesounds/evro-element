@@ -19,7 +19,7 @@ const items = [
 {items.length > 0 && (
   <div class:list={['msg', `msg--${variant}`, cls]}>
     {items.map((m) => (
-      <a class:list={variant === 'label' ? 'btn btn--outline msg__btn' : ['icon-btn', 'msg__icon']} href={m.href} target="_blank" rel="noopener nofollow"
+      <a class:list={variant === 'label' ? 'btn btn--outline msg__btn' : ['icon-btn', 'msg__icon']} href={m.href} data-messenger={m.id} target="_blank" rel="noopener nofollow"
         aria-label={variant === 'label' ? undefined : `Написать в ${m.label}`}>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" set:html={LOGO[m.id]} />
         {variant === 'label' && m.label}

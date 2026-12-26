@@ -27,10 +27,22 @@ import site from '../data/site.json';
 
 <script>
   import { money } from '../scripts/cart';
+  import { goal, ecommerce } from '../scripts/goals';
   // показываем состав только что оформленного заказа, если он сохранился в этой вкладке
   try {
     const order = JSON.parse(sessionStorage.getItem('ee-last-order') || 'null');
     if (order?.items?.length) {
+      // заказ считаем один раз, даже если страницу обновили
+      if (order.number && sessionStorage.getItem('ee-counted') !== order.number) {
+        sessionStorage.setItem('ee-counted', order.number);
+        goal('order', { order_price: order.total, currency: 'RUB' });
+        ecommerce({
+          purchase: {
+            actionField: { id: order.number, revenue: order.total },
+            products: order.items.map((i: any) => ({ id: i.id, name: `${i.title} ${i.sku}`, price: i.price, quantity: i.qty })),
+          },
+        });
+      }
       const ul = document.getElementById('done-lines')!;
       for (const i of order.items) {
         const li = document.createElement('li');
