@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ProductCard from '../../../components/ProductCard.astro';
+import ProductRow from '../../../components/ProductRow.astro';
 import Icon from '../../../components/Icon.astro';
 import { getCategories, getProducts, categoryUrl, positions, type Category } from '../../../lib/catalog';
 
@@ -16,6 +16,8 @@ const all = await getProducts();
 const products = all.filter((p) => p.data.category.id === category.id);
 const countBy = (id: string) => all.filter((p) => p.data.category.id === id).length;
 const { Content } = await render(category);
+// колонка «Заменяет» нужна, только если в категории есть хоть один кросс-номер
+const hasCross = products.some((p) => p.data.replaces.length > 0);
 const title = category.data.seoTitle || `${category.data.title} — купить в Набережных Челнах`;
 const description =
   category.data.seoDescription ||
@@ -48,7 +50,7 @@ const updated = updatedLabel();
       </nav>
 
       <div class="main stack">
-        {products.some((p) => p.data.kind === 'analog') && <p class="notice"><Icon name="info" size={18} />Многие фильтры в каталоге — аналоги, это указано в карточке. Аналог встаёт на место оригинала с тем же номером.</p>}
+        {products.some((p) => p.data.kind === 'analog') && <p class="notice"><Icon name="info" size={18} />Многие фильтры в каталоге — аналоги, это указано рядом с номером. Аналог встаёт на место оригинала с тем же номером.</p>}
         <div class="toolbar">
           <label class="search toolbar__search">
             <Icon name="search" size={22} class="search__icon" />
@@ -62,7 +64,10 @@ const updated = updatedLabel();
             <button class="chip" type="button" data-sort="sku" aria-pressed="false">По артикулу</button>
           </div>
         </div>
-        <div class="grid grid--3" data-list>{products.map((p) => <ProductCard product={p} />)}</div>
+        <div class:list={['rows', { 'rows--cross': hasCross }]}>
+          <div class="rows__head" aria-hidden="true" data-list-head><span></span><span>Номер и название</span>{hasCross && <span class="rows__cross">Заменяет</span>}<span>Наличие</span><span class="rows__price">Цена</span><span></span></div>
+          <div data-list>{products.map((p) => <ProductRow product={p} categoryTitle={category.data.title} />)}</div>
+        </div>
         <p class="tertiary" data-empty hidden>В этой категории ничего не нашлось. Попробуйте <a href="/search/">поиск по всему каталогу</a>.</p>
         <div class="prose seo"><Content /></div>
       </div>
@@ -78,11 +83,13 @@ const updated = updatedLabel();
     const original = [...cards];
     const search = createSearch(cards.map((c) => c.dataset.search || ''), cards.map((c) => c.dataset.cross?.split('|') ?? []));
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const head = document.querySelector<HTMLElement>('[data-list-head]')!;
     document.querySelector<HTMLInputElement>('[data-filter]')!.addEventListener('input', (e) => {
       const { hits, exact } = search((e.target as HTMLInputElement).value);
       const shown = new Set(exact ? hits : []);
       cards.forEach((c, i) => (c.hidden = !shown.has(i)));
       empty.hidden = shown.size > 0;
+      head.hidden = shown.size === 0;
     });
     document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((btn) =>
       btn.addEventListener('click', () => {
@@ -109,6 +116,19 @@ const updated = updatedLabel();
   .cat-chips { display: none; }
   .toolbar { display: flex; gap: 16px; align-items: center; }
   .toolbar__search { width: 320px; flex: none; }
+  .toolbar__sort { align-items: center; }
+  /* таблица подстраивается под ширину колонки, а не окна: слева на больших экранах стоит меню категорий */
+  .rows { container: rows / inline-size; --rows-cols: 72px minmax(0, 1fr) 88px 96px 124px; }
+  .rows__head { display: none; }
+  @container rows (min-width: 600px) {
+    .rows__head { display: grid; grid-template-columns: var(--rows-cols); column-gap: 16px; padding-bottom: 8px; font: 400 12px/16px var(--font); color: var(--text-tertiary); }
+    .rows__price { text-align: right; }
+    .rows__cross { display: none; }
+  }
+  @container rows (min-width: 900px) {
+    .rows--cross > * { --rows-cols: 72px minmax(0, 1fr) 200px 88px 96px 124px; }
+    .rows__cross { display: block; }
+  }
   .seo { padding-top: 16px; }
   .seo :global(p:first-child) { margin-top: 0; }
   @media (max-width: 1100px) {
