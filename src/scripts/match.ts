@@ -65,8 +65,15 @@ export interface SearchResult {
   exact: boolean;
 }
 
-export function createSearch(texts: string[]) {
-  const docs = texts.map((t) => ({ flat: compact(t), stems: words(t.replace(/^\S*\d\S*/, '')).map(stem) })); // слова без артикула в начале
+/** crosses: номера других производителей, которые заменяет товар, например «Mann W 917». */
+export function createSearch(texts: string[], crosses: string[][] = []) {
+  const docs = texts.map((t, i) => ({
+    flat: compact(t),
+    stems: words(t.replace(/^\S*\d\S*/, '')).map(stem), // слова без артикула в начале
+    cross: (crosses[i] ?? []).map((c) => ({ flat: compact(c), brand: stem(words(c)[0] ?? '') })),
+  }));
+  // короче трёх знаков по чужим номерам не ищем: «12» нашлось бы почти везде
+  const crossHas = (i: number, codes: string[]) => docs[i].cross.filter((c) => codes.some((v) => v.length > 2 && hasDigit(v) && c.flat.includes(v)));
   const vocab = [...new Set(docs.flatMap((d) => d.stems))];
 
   return (query: string): SearchResult => {
@@ -76,15 +83,20 @@ export function createSearch(texts: string[]) {
 
     const whole = codeVariants(flat);
     const isWhole = docs.map((d) => whole.some((v) => d.flat.includes(v)));
+    const isCross = docs.map((_, i) => crossHas(i, whole).length > 0);
 
     let parts = low(query).split(/[\s,;()"«»]+/).filter((p) => compact(p));
     if (parts.length > 1) parts = parts.filter((p) => !STOP.has(p));
+
+    // марку чужого номера засчитываем только вместе с самим номером: «mann w917», но не просто «mann»
+    const numbers = parts.filter(hasDigit).map((p) => codeVariants(compact(p)));
+    const crossBrand = docs.map((_, i) => numbers.flatMap((n) => crossHas(i, n)).map((c) => c.brand));
 
     // на каждую часть запроса: в какой позиции карточки она нашлась, -1 если нет
     const found = parts.map((part) => {
       if (hasDigit(part)) {
         const codes = codeVariants(compact(part));
-        return docs.map((d) => (codes.some((c) => d.flat.includes(c)) ? 0 : -1));
+        return docs.map((d, i) => (codes.some((c) => d.flat.includes(c)) ? 0 : crossHas(i, codes).length ? 50 : -1));
       }
       const list = words(part).map(stem);
       const at = (needs: string[]) =>
@@ -97,6 +109,10 @@ export function createSearch(texts: string[]) {
       const syn = (w: string) => SYN.get(w);
       let res = at(list);
       if (list.length === 1 && syn(list[0])) res = merge(res, at(syn(list[0])!));
+      if (list.length === 1) {
+        const names = [list[0], ...(syn(list[0]) ?? [])];
+        res = merge(res, crossBrand.map((b) => (names.some((n) => n.length > 1 && b.some((x) => x.startsWith(n))) ? 50 : -1)));
+      }
       if (some(res)) return res;
       // ничего не нашлось: пробуем исправить опечатку
       const fixed = list.flatMap((w) => {
@@ -111,8 +127,8 @@ export function createSearch(texts: string[]) {
       return compact(part).length < 2 ? res : docs.map((d) => (codes.some((c) => d.flat.includes(c)) ? 9 : -1));
     });
 
-    const order = (i: number) => (isWhole[i] ? -1 : Math.min(...found.map((f) => (f[i] < 0 ? 99 : f[i]))));
-    const full = all.filter((i) => isWhole[i] || (found.length > 0 && found.every((f) => f[i] >= 0)));
+    const order = (i: number) => (isWhole[i] ? -1 : isCross[i] ? 50 : Math.min(...found.map((f) => (f[i] < 0 ? 99 : f[i]))));
+    const full = all.filter((i) => isWhole[i] || isCross[i] || (found.length > 0 && found.every((f) => f[i] >= 0)));
     if (full.length) return { hits: full.sort((a, b) => order(a) - order(b) || a - b), exact: true };
 
     // неизвестный артикул похожим не заменяем: лучше честно сказать, что его нет

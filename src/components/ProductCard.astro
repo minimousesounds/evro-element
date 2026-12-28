@@ -10,7 +10,7 @@ const drop = priceDrop(product.id, d.price);
 const pct = drop ? Math.round(((drop.was - d.price) / drop.was) * 100) : 0;
 ---
 <article class="pcard" data-product data-price={d.price} data-sku={d.sku} data-popular={d.popular ? '1' : undefined} data-offer={d.offer ? '1' : undefined}
-  data-search={`${d.sku} ${d.title} ${d.brand}`.toLowerCase()}>
+  data-search={`${d.sku} ${d.title} ${d.brand}`.toLowerCase()} data-cross={d.replaces.map((r) => `${r.brand} ${r.number}`).join('|') || undefined}>
   {drop && <span class="pcard__ribbon" data-until={drop.until} aria-hidden="true"><span>−{pct}&nbsp;%</span></span>}
   <a class="pcard__media" href={productUrl(product)} tabindex="-1" aria-hidden="true">
     {d.images[0]

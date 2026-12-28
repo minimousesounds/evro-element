@@ -76,7 +76,7 @@ const updated = updatedLabel();
   if (list) {
     const cards = [...list.querySelectorAll<HTMLElement>('[data-product]')];
     const original = [...cards];
-    const search = createSearch(cards.map((c) => c.dataset.search || ''));
+    const search = createSearch(cards.map((c) => c.dataset.search || ''), cards.map((c) => c.dataset.cross?.split('|') ?? []));
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
     document.querySelector<HTMLInputElement>('[data-filter]')!.addEventListener('input', (e) => {
       const { hits, exact } = search((e.target as HTMLInputElement).value);

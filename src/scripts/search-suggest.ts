@@ -2,7 +2,7 @@
 import { createSearch } from './match';
 import { money } from './cart';
 
-interface Item { id: string; sku: string; title: string; brand: string; price: number; stock: boolean; url: string; photo: boolean }
+interface Item { id: string; sku: string; title: string; brand: string; price: number; stock: boolean; url: string; photo: boolean; cross: string[] }
 interface Cat { title: string; url: string; count: number }
 const BASE = import.meta.env.BASE_URL;
 const MAX = 4;
@@ -13,7 +13,7 @@ function load() {
   return (loading ??= fetch(`${BASE}search-index.json`)
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then(({ products, categories }: { products: Item[]; categories: Cat[] }) => {
-      const inProducts = createSearch(products.map((p) => `${p.sku} ${p.title} ${p.brand}`));
+      const inProducts = createSearch(products.map((p) => `${p.sku} ${p.title} ${p.brand}`), products.map((p) => p.cross));
       const inCats = createSearch(categories.map((c) => c.title));
       return {
         find: (q: string) => {

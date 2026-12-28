@@ -26,7 +26,7 @@ const products = await getProducts();
   const q = (new URLSearchParams(location.search).get('q') || '').trim();
   const grid = document.getElementById('search-grid')!;
   const cards = [...grid.querySelectorAll<HTMLElement>('[data-product]')];
-  const { hits, exact } = createSearch(cards.map((c) => c.dataset.search || ''))(q);
+  const { hits, exact } = createSearch(cards.map((c) => c.dataset.search || ''), cards.map((c) => c.dataset.cross?.split('|') ?? []))(q);
   cards.forEach((c) => (c.hidden = true));
   for (const i of hits) {
     cards[i].hidden = false;
