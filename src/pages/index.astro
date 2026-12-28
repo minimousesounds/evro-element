@@ -14,10 +14,17 @@ const imageOf = (id: string) => categories.find((c) => c.id === id)?.data.image 
 // первые четыре категории с картинкой крупно, остальные списком
 const withImage = categories.filter((c) => imageOf(c.id)).slice(0, 4);
 const rest = categories.filter((c) => !withImage.includes(c));
-// пока в админке никто не отметил «на главной», показываем товары с фото
 const popular = products.filter((p) => p.data.popular);
 const offers = products.filter((p) => p.data.offer);
-const featured = (popular.length ? popular : products.filter((p) => p.data.images.length)).slice(0, 8);
+// пока в админке никто не отметил «на главной», показываем то, что есть в наличии: по одному товару из каждой категории по кругу, без одинаковых названий
+const mixed = () => {
+  const seen = new Set<string>();
+  const stock = products.filter((p) => p.data.inStock && p.data.images.length && !seen.has(p.data.title + p.data.price) && seen.add(p.data.title + p.data.price));
+  const groups = categories.map((c) => stock.filter((p) => p.data.category.id === c.id));
+  return Array.from({ length: 8 }, (_, i) => groups.flatMap((g) => g[i] ?? [])).flat();
+};
+const featured = (popular.length ? popular : mixed()).slice(0, 8);
+const featuredTitle = popular.length ? 'Популярные товары' : 'Есть в наличии';
 // товар первого экрана с фото без фона; если его сняли с продажи, берём другой фильтр с обычным фото на белом
 const HERO = { id: 'sp926m', image: '/hero/sp926m.webp' };
 const filters = products.filter((p) => p.data.images.length && p.data.inStock && isFilter(p));
@@ -80,10 +87,10 @@ const years = new Date().getFullYear() - site.foundingYear;
   </section>
 
   <section class="container section stack" data-tabs>
-    <div class="sec-head"><h2>Популярные товары</h2><a class="text-link" href="/catalog/">Весь каталог<Icon name="arrow-right" size={20} /></a></div>
+    <div class="sec-head"><h2>{featuredTitle}</h2><a class="text-link" href="/catalog/">Весь каталог<Icon name="arrow-right" size={20} /></a></div>
     {offers.length > 0 && (
       <div class="chips" role="group" aria-label="Подборка">
-        <button class="chip" type="button" aria-pressed="true" data-tab="popular">Популярные</button>
+        <button class="chip" type="button" aria-pressed="true" data-tab="popular">{popular.length ? 'Популярные' : 'В наличии'}</button>
         <button class="chip" type="button" aria-pressed="false" data-tab="offer">Спецпредложения</button>
       </div>
     )}
