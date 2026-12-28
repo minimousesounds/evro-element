@@ -2,7 +2,7 @@
 title: "Фильтр масляный"
 order: 1
 oldId: 6
-image: ""
+image: "/uploads/products/sp677.jpg"
 seoTitle: "Масляные фильтры для грузовиков и спецтехники в Набережных Челнах"
 seoDescription: ""
 ---

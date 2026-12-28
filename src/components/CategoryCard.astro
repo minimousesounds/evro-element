@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { categoryUrl, positions, type Category } from '../lib/catalog';
-interface Props { category: Category; count: number; image?: string }
-const { category, count, image } = Astro.props;
+interface Props { category: Category; count: number; image?: string; arrow?: boolean }
+const { category, count, image, arrow = true } = Astro.props;
 ---
 <a class:list={['ccard', { 'ccard--image': image }]} href={categoryUrl(category)}>
   <span class="ccard__top">
@@ -10,7 +10,7 @@ const { category, count, image } = Astro.props;
       <span class="ccard__name">{category.data.title}</span>
       <span class="ccard__count">{positions(count)}</span>
     </span>
-    <span class="ccard__arrow"><Icon name="arrow-up-right" size={20} /></span>
+    {arrow && <span class="ccard__arrow"><Icon name="arrow-up-right" size={20} /></span>}
   </span>
   {image && <img class="ccard__img" src={image} alt="" width="160" height="130" loading="lazy" />}
 </a>

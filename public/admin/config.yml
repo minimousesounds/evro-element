@@ -171,38 +171,16 @@ collections:
         label: Страница «О компании»
         file: src/data/about.json
         fields:
-          - { name: intro, label: Главная фраза, widget: text, hint: "Подстановки: {компания} — название магазина в кавычках, {год} — год основания, {лет} — сколько лет работаете, {категорий} — число категорий" }
-          - { name: paragraphs, label: Абзацы под ней, label_singular: Абзац, widget: list, field: { name: text, label: Абзац, widget: text } }
-          - name: stats
-            label: Чёрные плитки с цифрами
-            label_singular: Плитка
+          - { name: intro, label: Главная фраза, widget: text, hint: "Подстановки: {компания} — название магазина в кавычках, {год} — год основания, {позиций} — сколько товаров, например «84 позиции», {категорий} — число категорий" }
+          - { name: text, label: Текст под ней, widget: text }
+          - name: facts
+            label: Строки справа
+            label_singular: Строка
             widget: list
-            min: 4
-            max: 4
-            summary: "{{value}}"
+            summary: "{{label}}: {{title}}"
             fields:
-              - { name: value, label: Крупно, widget: string, hint: "Например: {лет} или 1 : 1" }
-              - { name: text, label: Подпись, widget: string }
-          - { name: featuresTitle, label: Заголовок блока преимуществ, widget: string }
-          - name: features
-            label: Преимущества
-            label_singular: Преимущество
-            widget: list
-            summary: "{{title}}"
-            fields:
-              - name: icon
-                label: Иконка
-                widget: select
-                options:
-                  - { label: Щит, value: shield }
-                  - { label: Коробка, value: package }
-                  - { label: Копии, value: copy }
-                  - { label: Документ, value: file }
-                  - { label: Грузовик, value: truck }
-                  - { label: Кошелёк, value: wallet }
-                  - { label: Телефон, value: phone }
-                  - { label: Метка на карте, value: pin }
-              - { name: title, label: Заголовок, widget: string }
-              - { name: text, label: Текст, widget: text }
-          - { name: ctaTitle, label: Заголовок плашки внизу, widget: string }
+              - { name: label, label: Подпись, widget: string, hint: "Одно слово, например: Каталог" }
+              - { name: title, label: Главное, widget: string }
+              - { name: text, label: Пояснение, widget: text }
+          - { name: addressTitle, label: Заголовок над адресом, widget: string }
           - { name: seoDescription, label: "SEO: описание", widget: text, hint: "Те же подстановки, что в главной фразе" }

@@ -2,7 +2,7 @@
 title: "Фильтр воздушный"
 order: 3
 oldId: 5
-image: ""
+image: "/uploads/products/hf5615.jpg"
 seoTitle: "Воздушные фильтры для грузовой и спецтехники в Набережных Челнах"
 seoDescription: ""
 ---

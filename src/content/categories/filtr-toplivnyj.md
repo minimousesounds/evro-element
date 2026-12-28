@@ -2,7 +2,7 @@
 title: "Фильтр топливный"
 order: 2
 oldId: 4
-image: ""
+image: "/uploads/products/sp926m.jpg"
 seoTitle: "Топливные фильтры для дизельной техники в Набережных Челнах"
 seoDescription: ""
 ---
