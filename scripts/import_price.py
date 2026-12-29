@@ -167,7 +167,10 @@ def main():
         slug = next((s for s in candidates if s not in seen), None)
         if slug:
             text = files[slug]
-            for k, v in {**fields, "sku": q(row["sku"])}.items():
+            # отличается только регистр: оставляем написание с сайта (SP470M, а не sp470m)
+            old = get_field(text, "sku")
+            sku = old if old.lower() == row["sku"].lower() else row["sku"]
+            for k, v in {**fields, "sku": q(sku)}.items():
                 text = set_field(text, k, v)
             files[slug] = text
             updated.append(slug)

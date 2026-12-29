@@ -80,6 +80,11 @@ group('применение прайса', () => {
     expect(applyPrice(price, s, true).files).toEqual([]);
   });
 
+  it('артикул в прайсе маленькими буквами не меняет написание на сайте', () => {
+    const { files } = applyPrice(rows(['sp926m', 'asas', 'фильтр топливный', 'шт', 1350, 5, 1]), state(), false);
+    expect(files.find((f) => f.path.endsWith('/sp926m.md'))!.content).toContain('sku: "SP926M"');
+  });
+
   it('«не убирать старые» не скрывает товары, которых нет в файле', () => {
     const s = state();
     s.products.sp1553m = s.products.sp1553m.replace('hidden: true', 'hidden: false');

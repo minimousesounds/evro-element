@@ -180,7 +180,10 @@ export function applyPrice(rows: PriceRow[], state: RepoState, hideMissing: bool
       if (wasInStock && !inStock) stats.ranOut.push(row.sku);
       if (!wasInStock && inStock) stats.backInStock.push(row.sku);
       if (getField(text, 'hidden') === 'true') stats.unhidden.push(row.sku);
-      for (const [k, v] of Object.entries({ ...fields, sku: q(row.sku) })) text = setField(text, k, v);
+      // отличается только регистр: оставляем написание с сайта (SP470M, а не sp470m)
+      const oldSku = getField(text, 'sku');
+      const sku = oldSku.toLowerCase() === row.sku.toLowerCase() ? oldSku : row.sku;
+      for (const [k, v] of Object.entries({ ...fields, sku: q(sku) })) text = setField(text, k, v);
       files[slug] = text;
     } else {
       const base = slugify(row.sku) || 'tovar';
