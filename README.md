@@ -1,10 +1,10 @@
-# Евроэлемент: сайт evro-element.ru
+# Кама-фильтр: сайт kama-filtr.ru
 
 Статический сайт на Astro. Товары, категории и тексты лежат файлами в `src/content`, правятся через админку Sveltia CMS по адресу `/admin/`.
 
-## Временная копия
+## Публикация
 
-Каждое изменение в ветке `main` само собирается и выкладывается на GitHub Pages:
+Каждое изменение в ветке `main` само собирается и минут за пять выкладывается на https://kama-filtr.ru, а ещё на запасную копию GitHub Pages:
 https://minimousesounds.github.io/evro-element/ (закрыта от поисковиков).
 
 Админка: https://minimousesounds.github.io/evro-element/admin/ → «Войти с токеном доступа».
@@ -34,10 +34,10 @@ npm run build
 - `src/content/categories/` — категории.
 - `src/content/tech/` — техническая информация.
 - `src/content/pages/` — «О компании», «Контакты» и юридические страницы.
-- `src/data/site.json` — телефон, адрес, режим работы, адрес сервиса для заказов.
+- `src/data/site.json` — название, телефон, адрес, режим работы, мессенджеры.
 - `public/uploads/` — фото.
 - `public/admin/config.yml` — настройка полей админки.
-- `public/.htaccess` — 301-редиректы со старых адресов (для хостинга на Apache).
+- `src/pages/main.htaccess.ts` и `src/pages/old-domain.htaccess.ts` — редиректы со старых адресов и старого домена (для хостинга на Apache).
 - `data/` и `scrape/` — данные и парсер старого сайта.
 
 ## Массовое обновление цен
@@ -58,7 +58,4 @@ node scripts/update-prices.mjs --percent 10 --round 10
 
 ## Что ещё не настроено
 
-- `orderEndpoint` в `src/data/site.json`: адрес сервиса, который пересылает заказ на почту. Пока он пустой, форма оформления показывает ошибку.
 - `dadataToken` в `src/data/site.json`: API-ключ dadata.ru для подсказок города и адреса при оформлении. Без ключа подсказывается только город из списка `src/data/cities.json`, адрес вводится вручную.
-- `public/og-default.png`: картинка для соцсетей, экспортировать из Figma (страница «Ассеты», кадр «OG / Default»).
-- Хостинг и перенос домена.
