@@ -57,7 +57,7 @@ const business = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#f2f2ee" />
+    <meta name="theme-color" content="#f3f6f8" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -122,12 +122,12 @@ const business = {
     padding: 16px; border-radius: var(--radius-md); background: var(--bg-inverse); color: var(--text-inverse); font-size: 14px; line-height: 20px;
     box-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.2); }
   .toast[hidden] { display: none; }
-  .toast__thumb { width: 48px; height: 48px; flex: none; object-fit: contain; border-radius: 8px; background: var(--bg-surface); }
+  .toast__thumb { width: 48px; height: 48px; flex: none; object-fit: contain; border-radius: var(--radius-sm); background: var(--bg-surface); }
   .toast__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
   .toast__text b { font-weight: 500; }
   .toast__text span { color: var(--text-inverse-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .toast__actions { display: flex; gap: 4px; align-items: center; flex: none; }
-  .toast__close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none;
+  .toast__close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none;
     color: var(--text-inverse-secondary); cursor: pointer; }
   .toast__close:hover { background: var(--bg-inverse-subtle); color: var(--text-inverse); }
   @media (max-width: 600px) {

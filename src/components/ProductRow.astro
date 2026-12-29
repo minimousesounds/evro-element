@@ -53,7 +53,7 @@ const cross = d.replaces.map((r, i) => (r.brand && r.brand !== d.replaces[i - 1]
   .prow__head a::after { content: ""; position: absolute; inset: 0; }
   .prow__head .mono { font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
   .prow__kind { font: 400 12px/16px var(--font); color: var(--text-tertiary); }
-  .prow__sale { align-self: center; padding: 2px 6px; border-radius: 4px; background: var(--bg-sale); color: #fff; font: 600 12px/16px var(--font); }
+  .prow__sale { align-self: center; padding: 2px 6px; border-radius: var(--radius-xs); background: var(--bg-sale); color: #fff; font: 600 12px/16px var(--font); }
   .prow__title { margin: 0; font: 400 14px/20px var(--font); color: var(--text-secondary); }
   .prow:hover .mono { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .prow__cross { grid-area: cross; font: 400 14px/20px var(--font); color: var(--text-secondary); }

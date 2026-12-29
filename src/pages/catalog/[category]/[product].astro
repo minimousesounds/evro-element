@@ -212,9 +212,9 @@ const ld = {
   .info__head { display: flex; flex-direction: column; gap: 12px; }
   .meta { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: center; }
   .meta__item { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; line-height: 20px; }
-  .copy { display: grid; place-items: center; padding: 2px; border: 0; background: none; color: var(--text-tertiary); cursor: pointer; border-radius: 4px; }
+  .copy { display: grid; place-items: center; padding: 2px; border: 0; background: none; color: var(--text-tertiary); cursor: pointer; border-radius: var(--radius-xs); }
   .copy:hover, .copy.is-copied { color: var(--text-primary); }
-  .buy { display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: 16px; background: var(--bg-surface); }
+  .buy { display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-surface); }
   .buy__price { font: 600 32px/36px var(--font); letter-spacing: -0.02em; }
   .buy__price .price-was { font-size: 20px; line-height: 24px; letter-spacing: 0; }
   .buy__date { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: -8px 0 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
@@ -223,12 +223,12 @@ const ld = {
   .buy__actions { display: flex; gap: 12px; }
   .buy__notify { padding: 0; border: 0; background: none; color: inherit; font: 500 14px/20px var(--font); cursor: pointer; }
   .buy__add { flex: 1; }
-  .ask { display: grid; gap: 16px; padding: 20px 28px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
+  .ask { display: grid; gap: 16px; padding: 20px 28px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--border-default); }
   .ask__text { display: grid; gap: 4px; }
   .ask__text b { font: 500 16px/24px var(--font); }
   .ask__text span { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
   .ask :global(.msg__btn) { flex: 1; }
-  .conds { list-style: none; margin: 0; padding: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--border-default); }
+  .conds { list-style: none; margin: 0; padding: 0; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--border-default); }
   .conds li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 28px; }
   .conds li + li { border-top: 1px solid var(--border-default); }
   .conds li > span { display: grid; gap: 2px; }
@@ -241,12 +241,12 @@ const ld = {
   .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--bg-inverse); }
   .details__row { display: flex; gap: 48px; align-items: flex-start; }
   .details__main { flex: 1; min-width: 0; }
-  .specs { margin: 0; padding: 8px 24px; border-radius: 16px; background: var(--bg-surface); }
+  .specs { margin: 0; padding: 8px 24px; border-radius: var(--radius-lg); background: var(--bg-surface); }
   .specs div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 14px 0; font-size: 14px; line-height: 20px; }
   .specs div + div { border-top: 1px solid var(--border-default); }
   .specs dt { color: var(--text-tertiary); }
   .specs dd { margin: 0; font-weight: 500; }
-  .cross { width: 420px; flex: none; display: grid; gap: 16px; padding: 28px; border-radius: 16px; background: var(--bg-accent-pale); }
+  .cross { width: 420px; flex: none; display: grid; gap: 16px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-accent-pale); }
   .cross p { margin: 0; color: var(--text-secondary); }
   .cross ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .cross li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-surface); font-size: 14px; line-height: 20px; }

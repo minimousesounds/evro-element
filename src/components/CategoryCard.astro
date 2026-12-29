@@ -25,7 +25,7 @@ const { category, count, image, arrow = true } = Astro.props;
   .ccard__name { font: 600 18px/24px var(--font); letter-spacing: -0.01em; }
   .ccard--image .ccard__name { font-size: 24px; line-height: 30px; letter-spacing: -0.015em; }
   .ccard__count { font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
-  .ccard__arrow { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--bg-page); }
+  .ccard__arrow { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-sm); background: var(--bg-page); }
   .ccard:hover .ccard__arrow { background: var(--bg-inverse); color: var(--text-inverse); }
   .ccard__img { align-self: flex-end; width: 160px; height: 130px; object-fit: contain; }
   @media (max-width: 1100px) { .ccard--image { min-height: 240px; } .ccard--image .ccard__name { font-size: 20px; line-height: 26px; } }
