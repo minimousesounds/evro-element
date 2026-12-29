@@ -69,6 +69,7 @@ export interface SearchResult {
 export function createSearch(texts: string[], crosses: string[][] = []) {
   const docs = texts.map((t, i) => ({
     flat: compact(t),
+    tokens: low(t).split(/\s+/).map(compact),
     stems: words(t.replace(/^\S*\d\S*/, '')).map(stem), // слова без артикула в начале
     cross: (crosses[i] ?? []).map((c) => ({ flat: compact(c), brand: stem(words(c)[0] ?? '') })),
   }));
@@ -83,6 +84,8 @@ export function createSearch(texts: string[], crosses: string[][] = []) {
 
     const whole = codeVariants(flat);
     const isWhole = docs.map((d) => whole.some((v) => d.flat.includes(v)));
+    // сначала артикулы, которые начинаются с запроса («SP» → SP677), потом слова с этого места, потом середина («VSPZ»)
+    const wholeOrder = (i: number) => (whole.some((v) => docs[i].flat.startsWith(v)) ? -3 : whole.some((v) => docs[i].tokens.some((t) => t.startsWith(v))) ? -2 : -1);
     const isCross = docs.map((_, i) => crossHas(i, whole).length > 0);
 
     let parts = low(query).split(/[\s,;()"«»]+/).filter((p) => compact(p));
@@ -127,7 +130,7 @@ export function createSearch(texts: string[], crosses: string[][] = []) {
       return compact(part).length < 2 ? res : docs.map((d) => (codes.some((c) => d.flat.includes(c)) ? 9 : -1));
     });
 
-    const order = (i: number) => (isWhole[i] ? -1 : isCross[i] ? 50 : Math.min(...found.map((f) => (f[i] < 0 ? 99 : f[i]))));
+    const order = (i: number) => (isWhole[i] ? wholeOrder(i) : isCross[i] ? 50 : Math.min(...found.map((f) => (f[i] < 0 ? 99 : f[i]))));
     const full = all.filter((i) => isWhole[i] || isCross[i] || (found.length > 0 && found.every((f) => f[i] >= 0)));
     if (full.length) return { hits: full.sort((a, b) => order(a) - order(b) || a - b), exact: true };
 
