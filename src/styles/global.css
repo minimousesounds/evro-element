@@ -197,8 +197,8 @@ main { padding-bottom: var(--section); }
 
 /* Корзина и оформление: список слева, итог справа */
 .cart { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; align-items: start; }
-.total { display: flex; justify-content: space-between; align-items: baseline; }
-.total b { font: 600 32px/36px var(--font); letter-spacing: -0.02em; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.total b { font: 600 32px/36px var(--font); letter-spacing: -0.02em; white-space: nowrap; }
 .cart > aside { position: sticky; top: 16px; }
 @media (max-width: 1100px) { .cart { grid-template-columns: minmax(0, 1fr); gap: 16px; } .cart > aside { position: static; } }
 

@@ -64,7 +64,7 @@ import site from '../data/site.json';
         <ul class="lines" id="order-lines"></ul>
         <div class="total"><span id="total-label">Итого без доставки</span><b id="order-total"></b></div>
         <p class="notice" id="analog-note" hidden style="margin: 0;">Позиции с пометкой «аналог» — не оригинальные детали, а совместимые аналоги. Они встают на место оригинала.</p>
-        <label class="check"><input type="checkbox" name="consent" required />Согласен на <a href="/consent/">обработку персональных данных</a></label>
+        <label class="check"><input type="checkbox" name="consent" required /><span>Согласен на <a href="/consent/">обработку персональных данных</a></span></label>
         <button class="btn btn--l btn--block" type="submit">Оформить заказ</button>
         <p class="error" id="order-error" role="alert" hidden></p>
         <p class="muted small" style="margin: 0;">Это ещё не оплата. Проверим наличие и свяжемся с вами в рабочее время, {site.hours}.</p>
@@ -189,8 +189,11 @@ import site from '../data/site.json';
   .opt span { display: grid; gap: 2px; }
   .opt small { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
   .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; line-height: 20px; }
-  .lines li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; }
+  .lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+  .lines b { white-space: nowrap; }
   .error { color: var(--text-danger); font-size: 14px; margin: 0; }
   @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  /* Узкие телефоны: название под артикулом во всю ширину, иначе количество с ценой рвётся */
+  @media (max-width: 374px) { .lines li { grid-template-columns: 1fr auto; gap: 2px 12px; } .lines li .muted { grid-column: 1 / -1; grid-row: 2; } }
   @media (max-width: 339px) { .opt { flex-wrap: wrap; gap: 4px 12px; } .opt em { flex-basis: 100%; margin-left: 32px; } }
 </style>
