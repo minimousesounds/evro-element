@@ -171,11 +171,17 @@ import site from '../data/site.json';
     .item__img { width: 72px; height: 72px; grid-row: span 2; }
     .item__img img { width: 64px; height: 64px; }
     .item__title { font: 500 14px/20px var(--font); }
-    .item__remove { grid-column: 3; grid-row: 1; width: 24px; height: 24px; }
+    .item__remove { grid-column: 3; grid-row: 1; justify-self: end; width: 24px; height: 24px; }
     .item__qty { grid-column: 2; grid-row: 2; }
     .item__qty.stepper { height: 36px; }
     .item__qty button { width: 32px; height: 28px; }
-    .item__qty input { width: 28px; font-size: 14px; }
+    .item__qty input { flex: 1; width: 28px; min-width: 28px; padding: 0; font-size: 14px; }
     .item__sum { grid-column: 3; grid-row: 2; align-self: center; font-size: 16px; }
   }
+  @media (max-width: 374px) {
+    .item { grid-template-columns: 60px minmax(0, 1fr) auto; }
+    .item__img { width: 60px; height: 60px; }
+    .item__img img { width: 52px; height: 52px; }
+  }
+  @media (max-width: 339px) { .item__sum { grid-column: 2; grid-row: 3; text-align: left; } }
 </style>

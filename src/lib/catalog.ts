@@ -18,6 +18,8 @@ export const categoryUrl = (c: Category | string) => `/catalog/${typeof c === 's
 export const productUrl = (p: Product) => `/catalog/${p.data.category.id}/${p.id}/`;
 
 /** «за штуку» или «за комплект» для подписи к цене. */
+/** Название внутри фразы: строчная только первая буква, «КамАЗ» остаётся «КамАЗ» */
+export const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export const perUnit = (unit: string) => (unit.startsWith('компл') ? 'за комплект' : 'за штуку');
 
 /** Фильтр или фильтрующий элемент: для них «аналог» значит совпадение размеров, резьбы и уплотнения. */

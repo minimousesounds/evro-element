@@ -9,7 +9,7 @@ import BuyBar from '../../../components/BuyBar.astro';
 import Messengers from '../../../components/Messengers.astro';
 import site from '../../../data/site.json';
 import { priceDrop, updatedLabel, dayMonth } from '../../../lib/priceHistory';
-import { getCategories, getProducts, categoryUrl, productUrl, productSeo, formatPrice, perUnit, isFilter, analogNote, fullName, type Product, type Category } from '../../../lib/catalog';
+import { getCategories, getProducts, categoryUrl, productUrl, productSeo, formatPrice, perUnit, lowerFirst, isFilter, analogNote, fullName, type Product, type Category } from '../../../lib/catalog';
 
 export async function getStaticPaths() {
   const categories = await getCategories();
@@ -193,7 +193,7 @@ const ld = {
 
     {related.length > 0 && (
       <section class="section stack">
-        <div class="sec-head"><h2>Похожие товары</h2><a class="text-link" href={categoryUrl(category)}>Все: {category.data.title.toLowerCase()}<Icon name="arrow-right" size={20} /></a></div>
+        <div class="sec-head"><h2>Похожие товары</h2><a class="text-link" href={categoryUrl(category)}>Все: {lowerFirst(category.data.title)}<Icon name="arrow-right" size={20} /></a></div>
         <div class="grid">{related.map((p) => <ProductCard product={p} />)}</div>
       </section>
     )}

@@ -24,4 +24,7 @@ const { compact = false } = Astro.props;
   .logo--compact { gap: 10px; }
   .logo--compact .logo__mark { width: 36px; height: 36px; }
   .logo--compact small { display: none; }
+  /* Узкие телефоны: иначе корзина в шапке падает на вторую строку */
+  @media (max-width: 374px) { .logo--compact { gap: 8px; } .logo--compact .logo__text b { font-size: 16px; } }
+  @media (max-width: 359px) { .logo--compact { gap: 6px; } .logo--compact .logo__mark { width: 28px; height: 28px; } .logo--compact .logo__text b { font-size: 14px; letter-spacing: 0.02em; } }
 </style>

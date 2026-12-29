@@ -5,7 +5,7 @@ import CategoryCard from '../../components/CategoryCard.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Icon from '../../components/Icon.astro';
 import machines from '../../data/machines.json';
-import { getCategories, getProducts, plural, machineProducts, machineUrl, type Machine } from '../../lib/catalog';
+import { getCategories, getProducts, plural, lowerFirst, machineProducts, machineUrl, type Machine } from '../../lib/catalog';
 import { updatedLabel } from '../../lib/priceHistory';
 const updated = updatedLabel();
 
@@ -17,7 +17,7 @@ const imageOf = (id: string) => categories.find((c) => c.id === id)?.data.image 
 ---
 <Base
   title="Каталог фильтров"
-  description={`Каталог автомобильных фильтров и запчастей: ${categories.map((c) => c.data.title.toLowerCase()).join(', ')}. Цены, наличие, поиск по артикулу.`}
+  description={`Каталог автомобильных фильтров и запчастей: ${categories.map((c) => lowerFirst(c.data.title)).join(', ')}. Цены, наличие, поиск по артикулу.`}
 >
   <div class="container">
     <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог' }]} />
