@@ -142,7 +142,7 @@ function toast(product: string, image: string) {
   const el = document.getElementById('toast');
   if (!el) return;
   el.innerHTML = `${image ? '<img class="toast__thumb" alt="" />' : ''}<div class="toast__text"><b>Добавлено в корзину</b><span></span></div>`
-    + `<div class="toast__actions"><a class="btn btn--s" href="${import.meta.env.BASE_URL}cart/">Открыть</a>`
+    + `<div class="toast__actions"><a class="btn btn--s btn--light" href="${import.meta.env.BASE_URL}cart/">Открыть</a>`
     + `<button class="toast__close" type="button" aria-label="Закрыть">${CLOSE_SVG}</button></div>`;
   el.querySelector('.toast__text span')!.textContent = product;
   const img = el.querySelector<HTMLImageElement>('.toast__thumb');

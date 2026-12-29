@@ -67,7 +67,7 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
           <p class="promo__title">Не знаете артикул?</p>
           <p class="promo__text">Подберём фильтр по марке и модели техники или по номеру другого производителя.</p>
         </div>
-        <button class="btn" type="button" data-callback>Оставить заявку</button>
+        <button class="btn btn--light" type="button" data-callback>Оставить заявку</button>
       </div>
     </div>
   </div>
@@ -130,12 +130,12 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
 
 <style>
   .hdr { position: relative; z-index: 30; background: var(--bg-surface); border-bottom: 1px solid var(--border-default); }
-  .hdr__top { background: var(--bg-inverse); color: var(--text-inverse-secondary); font-size: 14px; line-height: 20px; }
+  .hdr__top { background: var(--bg-accent-pale); color: var(--text-secondary); font-size: 14px; line-height: 20px; }
   .hdr__top-in { display: flex; gap: 32px; align-items: center; min-height: 40px; }
   .hdr__top-item { display: inline-flex; gap: 8px; align-items: center; }
-  .hdr__top-item .icon { color: var(--text-inverse); }
+  .hdr__top-item .icon { color: var(--text-primary); }
   .hdr__top-nav { margin-left: auto; display: flex; gap: 32px; }
-  .hdr__top-nav a { color: var(--text-inverse); text-decoration: none; }
+  .hdr__top-nav a { color: var(--text-primary); text-decoration: none; }
   .hdr__top-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .hdr__main { display: flex; gap: 24px; align-items: center; min-height: 84px; }
@@ -153,9 +153,9 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
   .mega__in { display: flex; gap: 48px; padding-top: 32px; padding-bottom: 40px; }
   .mega__cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .mega ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
-  .promo { width: 380px; flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-inverse); color: var(--text-inverse); align-items: flex-start; }
+  .promo { width: 380px; flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-accent-pale); align-items: flex-start; }
   .promo__title { font: 600 24px/30px var(--font); letter-spacing: -0.015em; margin-bottom: 8px; }
-  .promo__text { font-size: 14px; line-height: 20px; color: var(--text-inverse-secondary); margin: 0; }
+  .promo__text { font-size: 14px; line-height: 20px; color: var(--text-secondary); margin: 0; }
 
   .drawer { margin: 0 0 0 auto; width: min(400px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0;
     background: var(--bg-surface); color: var(--text-primary); display: none; flex-direction: column; }
