@@ -17,6 +17,17 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
     <div class="container hdr__top-in">
       <span class="hdr__top-item"><Icon name="pin" size={16} />{site.city}, {site.addressShort}</span>
       <span class="hdr__top-item"><Icon name="clock" size={16} />{site.hours}</span>
+      <p class="hdr__holiday" id="holiday" hidden></p>
+      <script is:inline>
+        (function (h, p) {
+          if (!h) return;
+          var img = new Image(20, 20);
+          img.alt = '';
+          img.src = h.base + h.icon + '-icon.svg';
+          p.append(img, h.text);
+          p.hidden = false;
+        })(window.eeHoliday, document.getElementById('holiday'));
+      </script>
       <nav class="hdr__top-nav" aria-label="Информация">
         <a href="/tech/">Техинформация</a>
         <a href="/about/">О компании</a>
@@ -132,10 +143,12 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
   .hdr { position: relative; z-index: 30; background: var(--bg-surface); border-bottom: 1px solid var(--border-default); }
   .hdr__top { background: var(--bg-accent-pale); color: var(--text-secondary); font-size: 14px; line-height: 20px; }
   .hdr__top-in { display: flex; gap: 32px; align-items: center; min-height: 40px; }
-  .hdr__top-item { display: inline-flex; gap: 8px; align-items: center; }
+  .hdr__top-item { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
   .hdr__top-item .icon { color: var(--text-primary); }
   .hdr__top-nav { margin-left: auto; display: flex; gap: 32px; }
-  .hdr__top-nav a { color: var(--text-primary); text-decoration: none; }
+  .hdr__holiday { display: flex; gap: 8px; align-items: center; margin: 0 0 0 auto; color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+  .hdr__holiday[hidden] { display: none; }
+  .hdr__top-nav a { color: var(--text-primary); text-decoration: none; white-space: nowrap; }
   .hdr__top-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .hdr__main { display: flex; gap: 24px; align-items: center; min-height: 84px; }
@@ -174,8 +187,20 @@ const q = Astro.url.searchParams?.get?.('q') ?? '';
   .drawer__phone { font: 600 18px/24px var(--font); text-decoration: none; }
   .drawer__contacts .btn { margin-top: 8px; }
 
+  @media (max-width: 1340px) {
+    :global([data-holiday]) .hdr__top-in, :global([data-holiday]) .hdr__top-nav { gap: 16px; }
+  }
+  @media (max-width: 1200px) {
+    :global([data-holiday]) .hdr__top-in, :global([data-holiday]) .hdr__top-nav { gap: 12px; }
+    :global([data-holiday]) .hdr__top-item :global(.icon) { display: none; }
+  }
   @media (max-width: 1100px) {
     .hdr__top, .hdr__phone, .hdr__cart-label { display: none; }
+    /* в праздник от верхней полосы остаётся поздравление */
+    :global([data-holiday]) .hdr__top { display: block; }
+    .hdr__top-item, .hdr__top-nav { display: none; }
+    .hdr__top-in { justify-content: center; min-height: 36px; }
+    .hdr__holiday { margin: 0; }
     .hdr__main { flex-wrap: wrap; gap: 12px; min-height: 0; padding-top: 14px; padding-bottom: 16px; }
     .hdr__burger { display: inline-grid; order: 5; }
     .hdr__phone-btn { display: inline-grid; margin-left: auto; }

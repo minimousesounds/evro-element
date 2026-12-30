@@ -1,6 +1,8 @@
 ---
 // шрифты лежат на своём хостинге, а не на Google: IP посетителей не уходят за границу
 import '@fontsource/onest/400.css';
+import holidays from '../data/holidays.json';
+import holidayCode from '../scripts/holiday.inline.js?raw';
 import '@fontsource/onest/500.css';
 import '@fontsource/onest/600.css';
 import '@fontsource/onest/700.css';
@@ -50,6 +52,10 @@ const business = {
     postalCode: site.postalCode,
   },
 };
+// праздник выбирается в браузере до отрисовки: шапка и первый экран читают window.eeHoliday
+const holidayScript = `(function(){${holidayCode}
+var h=pickHoliday(${JSON.stringify(holidays)},Date.now(),location.search);
+if(h){h.base=${JSON.stringify(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/holidays/`)};window.eeHoliday=h;document.documentElement.setAttribute('data-holiday',h.id)}})()`;
 ---
 <!doctype html>
 <html lang="ru">
@@ -76,6 +82,7 @@ const business = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    <script is:inline set:html={holidayScript} />
     <slot name="head" />
     {metrika && (
       <script is:inline define:vars={{ metrika }}>
