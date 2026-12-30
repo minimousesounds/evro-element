@@ -93,7 +93,7 @@ main { padding-bottom: var(--section); }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--bg-inverse); flex: none; }
 .search { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 4px 0 16px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-sm); }
 .search:focus-within { border-color: var(--border-strong); }
-.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 16px/24px var(--font); color: var(--text-primary); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 16px/24px var(--font); color: var(--text-primary); text-overflow: ellipsis; }
 .search input::placeholder { color: var(--text-tertiary); }
 .search input::-webkit-search-cancel-button { display: none; }
 /* иконка в строке с текстом не сжимается на узком экране */

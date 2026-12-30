@@ -187,6 +187,15 @@ const tags = [...new Set([...TAGS.flatMap((id) => products.find((p) => p.id === 
   .number__text { flex: 1; display: grid; gap: 16px; }
   .number__text p { margin: 0; }
 
+  /* узкие ноутбуки: заголовок 64px не помещается рядом с карточкой */
+  @media (min-width: 1101px) and (max-width: 1240px) {
+    .hero { gap: 48px; }
+    .hero .t-display { font-size: 48px; line-height: 54px; letter-spacing: -0.025em; }
+    .hero__visual { width: 500px; }
+    .hero__circle { left: 40px; }
+    .hero__img { left: 20px; }
+    .hero__img--cut { left: 65px; }
+  }
   @media (max-width: 1100px) {
     .hero { flex-direction: column; align-items: stretch; gap: 32px; padding-top: 40px; }
     .hero__visual { width: auto; height: 340px; }
